@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --bg-paper: #f7f9fa;
   --bg-pale: #eef1f3;
   --bg-black: #0d0d0f;
@@ -11,7 +12,6 @@
   --accent-dot: #248e9d;
   --line-paper: #d8dce0;
   --line-dark: #24282c;
-  --img-portrait: #c9ced0;
   --img-work: #dce1e4;
   --font-display: 'Archivo Narrow', 'Arial Narrow', sans-serif;
   --font-body: 'Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -27,6 +27,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 56px;
   background-color: var(--bg-paper);
   color: var(--ink-dark);
   font-family: var(--font-body);
@@ -69,6 +70,56 @@ img {
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 16px;
+}
+
+/* ================= STICKY NAV (появляется при скролле) ================= */
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 900;
+  background-color: var(--bg-paper);
+  border-bottom: 1px solid var(--ink-dark);
+  transform: translateY(-100%);
+  transition: transform 240ms var(--ease-out);
+}
+
+.sticky-nav.is-visible {
+  transform: translateY(0);
+}
+
+.sticky-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.sticky-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-graphite);
+  border-right: 1px solid var(--line-paper);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.sticky-link:last-child {
+  border-right: none;
+}
+
+.sticky-link:hover {
+  color: var(--ink-dark);
+  background-color: var(--bg-pale);
+}
+
+.sticky-link.is-active {
+  background-color: var(--bg-black);
+  color: var(--ink-white);
 }
 
 /* ================= META STRIP ================= */
@@ -169,7 +220,7 @@ img {
 .portrait-frame {
   width: 100%;
   height: 456px;
-  background-color: var(--img-portrait);
+  background-color: transparent;
   overflow: hidden;
   position: relative;
 }
@@ -347,7 +398,7 @@ img {
   color: var(--ink-graphite);
 }
 
-/* ================= SECTION LABELS (ЧЁТКОЕ РАЗДЕЛЕНИЕ СЕКЦИЙ) ================= */
+/* ================= SECTION LABELS ================= */
 .section-label {
   position: relative;
   display: flex;
@@ -892,12 +943,6 @@ img {
   background-color: var(--bg-black);
 }
 
-.modal-body video {
-  max-height: 70vh;
-  max-width: 100%;
-  background-color: #000;
-}
-
 .modal-body img {
   max-height: 68vh;
   width: auto;
@@ -1027,6 +1072,11 @@ img {
 }
 
 @media (max-width: 800px) {
+  .sticky-link {
+    font-size: 11px;
+    height: 38px;
+  }
+
   .meta-strip {
     padding: 10px 0;
     gap: 10px;
@@ -1048,7 +1098,8 @@ img {
 
   .hero {
     min-height: auto;
-    grid-template-columns: 56% 44%;
+    grid-template-columns: calc(55% - 6px) calc(45% - 6px);
+    column-gap: 12px;
     grid-template-rows: auto auto auto;
     padding-top: 16px;
     padding-bottom: 24px;
@@ -1057,7 +1108,7 @@ img {
   .hero-col-1 {
     grid-column: 1 / 2;
     grid-row: 1 / 2;
-    padding-right: 12px;
+    padding-right: 0;
   }
 
   .portrait-frame {
