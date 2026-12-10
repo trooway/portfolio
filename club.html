@@ -7,25 +7,25 @@
   <title>Закрытый AI-клуб «НЕЙРОТРУ» и воркшоп 1-на-1 — Дарья / troowayy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --bg-paper: #F7F9FA;
-      --bg-white: #FFFFFF;
-      --bg-pale: #EEF2F4;
-      --bg-black: #0D0D0F;
-      --ink-dark: #0D0D0F;
-      --ink-graphite: #4A4F55;
-      --ink-muted: #767D82;
-      --ink-white: #FFFFFF;
-      --ink-light: #F7F9FA;
-      --accent-teal: #007B8A;
-      --accent-teal-hover: #00626E;
-      --line-paper: #D8DCE0;
-      --line-dark: #262A2E;
-      --font-display: 'Archivo Narrow', 'Arial Narrow', Arial, sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg-paper: #f7f9fa;
+      --bg-white: #ffffff;
+      --bg-pale: #eef1f3;
+      --bg-black: #0d0d0f;
+      --ink-dark: #0d0d0f;
+      --ink-light: #f7f9fa;
+      --ink-white: #ffffff;
+      --ink-muted: #767d82;
+      --ink-graphite: #4a4f55;
+      --accent-teal: #168b9c;
+      --accent-dot: #248e9d;
+      --line-paper: #d8dce0;
+      --line-dark: #24282c;
+      --font-display: 'Archivo Narrow', 'Arial Narrow', sans-serif;
+      --font-body: 'Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -33,16 +33,17 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      border-radius: 0px;
+      border-radius: 0;
     }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 64px;
       background-color: var(--bg-paper);
       color: var(--ink-dark);
       font-family: var(--font-body);
-      font-size: 15px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 19px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -72,27 +73,81 @@
 
     .container {
       width: 100%;
-      max-width: 1280px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 16px;
     }
 
-    /* ================= TOP NAVIGATION ================= */
-    .top-nav {
-      position: sticky;
+    /* ================= SCROLL PROGRESS BAR ================= */
+    .scroll-progress {
+      position: fixed;
       top: 0;
-      z-index: 100;
-      background-color: var(--bg-paper);
-      border-bottom: 1px solid var(--line-paper);
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background-color: var(--accent-teal);
+      z-index: 1001;
+      transition: width 80ms linear;
     }
 
-    .top-nav-inner {
-      min-height: 58px;
+    /* ================= STICKY NAV (появляется при скролле) ================= */
+    .sticky-nav {
+      position: fixed;
+      top: 2px;
+      left: 0;
+      width: 100%;
+      z-index: 900;
+      background-color: var(--bg-paper);
+      border-bottom: 1px solid var(--ink-dark);
+      transform: translateY(-110%);
+      transition: transform 260ms var(--ease-out);
+    }
+
+    .sticky-nav.is-visible {
+      transform: translateY(0);
+    }
+
+    .sticky-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .sticky-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-graphite);
+      border-right: 1px solid var(--line-paper);
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .sticky-link:last-child {
+      border-right: none;
+    }
+
+    .sticky-link:hover {
+      color: var(--ink-dark);
+      background-color: var(--bg-pale);
+    }
+
+    .sticky-link.is-active {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+    }
+
+    /* ================= META STRIP (как на главной) ================= */
+    .meta-strip {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line-paper);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
+      gap: 16px;
     }
 
     .back-link {
@@ -100,11 +155,11 @@
       align-items: center;
       gap: 8px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink-dark);
       padding: 8px 12px;
       border: 1px solid var(--line-paper);
-      background-color: var(--bg-white);
+      background-color: var(--bg-paper);
       transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
     }
 
@@ -115,7 +170,7 @@
     }
 
     .back-arrow {
-      transition: transform 160ms var(--ease-out);
+      transition: transform 180ms var(--ease-out);
     }
 
     .back-link:hover .back-arrow {
@@ -128,11 +183,10 @@
       gap: 8px;
       background-color: var(--bg-black);
       color: var(--ink-white);
-      padding: 8px 14px;
-      font-size: 12px;
+      padding: 9px 14px;
+      font-size: 13px;
       line-height: 16px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      font-weight: 700;
       white-space: nowrap;
     }
 
@@ -140,271 +194,303 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background-color: #20B8C9;
+      background-color: #2ce0d0;
       flex-shrink: 0;
-      animation: statusPulse 1.8s ease-in-out infinite;
+      animation: statusPulse 2s ease-in-out infinite;
     }
 
     @keyframes statusPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.8); }
-    }
-
-    /* ================= SECTION HEADERS ================= */
-    .section-block {
-      padding: 64px 0 0;
-    }
-
-    .section-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 18px 0 24px;
-      border-top: 1px solid var(--line-paper);
-    }
-
-    .section-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent-teal);
-      flex-shrink: 0;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: 28px;
-      line-height: 1.0;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-      color: var(--ink-dark);
+      50% { opacity: 0.35; transform: scale(0.85); }
     }
 
     /* ================= HERO ================= */
     .hero {
-      padding: 56px 0 16px;
+      padding: 36px 0 24px;
+      display: grid;
+      grid-template-columns: 60% 40%;
+      gap: 24px;
+      align-items: end;
     }
 
     .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: var(--accent-teal);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(48px, 8.2vw, 108px);
-      line-height: 0.96;
+      font-size: clamp(72px, 9.5vw, 146px);
+      line-height: 0.88;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.04em;
       color: var(--ink-dark);
-      max-width: 1000px;
     }
 
-    .hero-grid {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 24px;
-      align-items: stretch;
+    .hero-title-line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
     }
 
-    .hero-subtitle {
-      font-size: 20px;
-      line-height: 1.4;
-      font-weight: 500;
-      color: var(--ink-dark);
+    .hero-title-inner {
+      display: inline-block;
+      transform-origin: left top;
+      transform: scaleX(0.78);
+      white-space: nowrap;
+    }
+
+    .hero-side {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
+      padding-bottom: 6px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+    .hero-role {
+      font-size: 19px;
+      line-height: 25px;
+      font-weight: 700;
+      color: var(--ink-dark);
     }
 
     .hero-callout {
       background-color: var(--bg-pale);
       border: 1px solid var(--line-paper);
       border-left: 3px solid var(--accent-teal);
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .hero-callout-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-teal);
-    }
-
-    .hero-callout p {
-      font-size: 15px;
-      line-height: 1.5;
+      padding: 16px 18px;
+      font-size: 14px;
+      line-height: 20px;
       color: var(--ink-graphite);
     }
 
-    /* ================= BUTTONS ================= */
-    .btn {
-      display: inline-flex;
+    .hero-menu {
+      margin-top: 4px;
+    }
+
+    .hero-menu-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 48px;
-      padding: 12px 18px;
+      height: 44px;
+      padding: 12px 0;
       font-size: 14px;
-      font-weight: 600;
-      line-height: 1.2;
-      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+      line-height: 19px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      position: relative;
+      transition: color 180ms ease;
     }
 
-    .btn-arrow {
-      transition: transform 160ms var(--ease-out);
-      flex-shrink: 0;
+    .hero-menu-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--line-paper);
+      transform-origin: left;
+      transition: background-color 180ms ease;
     }
 
-    .btn:hover .btn-arrow {
+    .hero-menu-row:hover {
+      color: var(--accent-teal);
+    }
+
+    .hero-menu-row:hover::before {
+      background-color: var(--ink-dark);
+    }
+
+    .hero-menu-row svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .hero-menu-row:hover svg {
       transform: translateX(4px);
     }
 
-    .btn-teal {
-      background-color: var(--accent-teal);
-      color: var(--ink-white);
-      border: 1px solid var(--accent-teal);
-    }
-
-    .btn-teal:hover {
-      background-color: var(--bg-black);
-      border-color: var(--bg-black);
-      color: var(--ink-white);
-    }
-
-    .btn-black {
-      background-color: var(--bg-black);
-      color: var(--ink-white);
-      border: 1px solid var(--bg-black);
-    }
-
-    .btn-black:hover {
-      background-color: var(--accent-teal);
-      border-color: var(--accent-teal);
-      color: var(--ink-white);
-    }
-
-    .btn-outline {
-      background-color: var(--bg-white);
-      color: var(--ink-dark);
-      border: 1px solid var(--ink-dark);
-    }
-
-    .btn-outline:hover {
-      background-color: var(--bg-black);
-      color: var(--ink-white);
-    }
-
-    .btn-invert-on-teal {
-      background-color: var(--bg-black);
-      color: var(--ink-white);
-      border: 1px solid var(--bg-black);
-    }
-
-    .btn-invert-on-teal:hover {
-      background-color: var(--bg-white);
-      color: var(--ink-dark);
-      border-color: var(--bg-white);
-    }
-
-    .btn-full {
+    /* ================= SWISS TICKER (бегущая строка) ================= */
+    .ticker-wrap {
       width: 100%;
+      overflow: hidden;
+      border-top: 1px solid var(--ink-dark);
+      border-bottom: 1px solid var(--ink-dark);
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+      padding: 11px 0;
+      margin-top: 16px;
     }
 
-    /* ================= INSIDE CLUB (2x2 GRID) ================= */
-    .inside-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      border-top: 1px solid var(--line-paper);
-      border-left: 1px solid var(--line-paper);
-      background-color: var(--bg-white);
-    }
-
-    .inside-card {
-      padding: 28px 24px;
-      border-right: 1px solid var(--line-paper);
-      border-bottom: 1px solid var(--line-paper);
+    .ticker-track {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
+      width: max-content;
+      animation: tickerMove 26s linear infinite;
     }
 
-    .inside-card:nth-child(even) {
-      background-color: var(--bg-paper);
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
     }
 
-    .inside-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .inside-num {
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding-right: 18px;
       font-family: var(--font-display);
       font-size: 16px;
+      line-height: 1;
       font-weight: 700;
-      color: var(--accent-teal);
-      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
     }
 
-    .inside-title {
+    .ticker-dot {
+      width: 5px;
+      height: 5px;
+      background-color: var(--accent-teal);
+      display: inline-block;
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ================= SECTION LABELS (1-в-1 как на главной) ================= */
+    .section-label {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 72px;
+      padding: 28px 0 24px;
+    }
+
+    .section-label::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--ink-dark);
+      transform-origin: left;
+    }
+
+    .section-audience {
+      display: inline-block;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      background-color: var(--bg-pale);
+      color: var(--ink-dark);
+      border: 1px solid var(--line-paper);
+    }
+
+    .section-audience--accent {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+      border-color: var(--bg-black);
+    }
+
+    .section-title-big {
       font-family: var(--font-display);
-      font-size: 30px;
-      line-height: 1.0;
+      font-size: 54px;
+      line-height: 0.95;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: -0.02em;
       color: var(--ink-dark);
     }
 
+    /* ================= INSIDE CLUB (ВСЕГДА 2 КОЛОНКИ) ================= */
+    .inside-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .inside-card {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-paper);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      transition: background-color 220ms ease, border-color 220ms ease, transform 220ms var(--ease-out);
+    }
+
+    .inside-card:nth-child(2),
+    .inside-card:nth-child(3) {
+      background-color: var(--bg-pale);
+    }
+
+    .inside-card:hover {
+      border-color: var(--ink-dark);
+      transform: translateY(-2px);
+    }
+
+    .inside-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inside-title {
+      font-family: var(--font-body);
+      font-size: 24px;
+      line-height: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+    }
+
+    .inside-num {
+      font-size: 12px;
+      line-height: 14px;
+      font-weight: 700;
+      color: var(--accent-teal);
+      flex-shrink: 0;
+    }
+
     .inside-desc {
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 20px;
       color: var(--ink-graphite);
-      max-width: 480px;
+      max-width: 460px;
     }
 
     /* ================= TARIFFS ================= */
     .promo-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       background-color: var(--bg-pale);
       border: 1px solid var(--line-paper);
-      border-left: 3px solid var(--bg-black);
-      padding: 14px 18px;
-      margin-bottom: 20px;
+      border-left: 3px solid var(--accent-teal);
+      padding: 14px 16px;
+      margin-bottom: 16px;
       font-size: 14px;
-      font-weight: 500;
+      line-height: 19px;
       color: var(--ink-dark);
     }
 
     .promo-banner strong {
-      font-weight: 700;
       color: var(--accent-teal);
     }
 
@@ -416,13 +502,19 @@
     }
 
     .tariff-card {
-      background-color: var(--bg-white);
+      background-color: var(--bg-pale);
       border: 1px solid var(--line-paper);
-      padding: 28px 24px;
+      padding: 24px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 28px;
+      transition: transform 240ms var(--ease-out), border-color 200ms ease;
+    }
+
+    .tariff-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink-dark);
     }
 
     .tariff-card--featured {
@@ -431,38 +523,46 @@
       color: var(--ink-white);
     }
 
-    .tariff-badge {
+    .tariff-card--featured:hover {
+      border-color: var(--bg-black);
+    }
+
+    .card-tag {
       display: inline-block;
-      padding: 5px 10px;
-      font-size: 11px;
-      line-height: 14px;
+      padding: 4px 8px;
+      font-size: 12px;
+      line-height: 16px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background-color: var(--bg-pale);
-      color: var(--ink-dark);
-      border: 1px solid var(--line-paper);
+      letter-spacing: 0.02em;
+      background-color: var(--bg-black);
+      color: var(--ink-white);
       margin-bottom: 18px;
     }
 
-    .tariff-card--featured .tariff-badge {
-      background-color: var(--bg-black);
-      color: var(--ink-white);
-      border-color: var(--bg-black);
+    .tariff-card:not(.tariff-card--featured) .card-tag {
+      background-color: var(--accent-teal);
     }
 
     .tariff-name {
       font-family: var(--font-display);
-      font-size: 42px;
-      line-height: 1.0;
+      font-size: 52px;
+      line-height: 48px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: -0.02em;
+      letter-spacing: -1px;
+    }
+
+    .tariff-name-inner {
+      display: block;
+      transform-origin: left top;
+      transform: scaleX(0.82);
+      width: 122%;
     }
 
     .tariff-price-block {
       margin-top: 20px;
-      padding-top: 20px;
+      padding-top: 18px;
       border-top: 1px solid var(--line-paper);
     }
 
@@ -478,16 +578,15 @@
     }
 
     .price-current {
-      font-family: var(--font-display);
-      font-size: 46px;
-      line-height: 1.0;
+      font-family: var(--font-body);
+      font-size: 40px;
+      line-height: 42px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -1.5px;
     }
 
     .price-old {
-      font-size: 18px;
-      line-height: 1.0;
+      font-size: 16px;
       text-decoration: line-through;
       color: var(--ink-muted);
     }
@@ -498,19 +597,19 @@
 
     .price-sub {
       margin-top: 6px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--accent-teal);
     }
 
     .tariff-card--featured .price-sub {
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
     }
 
     .tariff-desc {
-      margin-top: 18px;
+      margin-top: 16px;
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 20px;
       color: var(--ink-graphite);
     }
 
@@ -518,55 +617,108 @@
       color: rgba(255, 255, 255, 0.92);
     }
 
+    /* ================= BUTTONS (как на главной) ================= */
+    .btn-black {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 46px;
+      width: 100%;
+      padding: 10px 16px;
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+      font-size: 14px;
+      line-height: 19px;
+      font-weight: 700;
+      transition: background-color 160ms ease, color 160ms ease, transform 100ms ease;
+    }
+
+    .btn-black svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .btn-black:hover {
+      background-color: var(--accent-teal);
+    }
+
+    .tariff-card--featured .btn-black:hover {
+      background-color: var(--ink-white);
+      color: var(--ink-dark);
+    }
+
+    .btn-black:hover svg {
+      transform: translateX(4px);
+    }
+
+    .btn-teal {
+      background-color: var(--accent-teal);
+      color: var(--ink-white);
+    }
+
+    .btn-teal:hover {
+      background-color: var(--ink-white);
+      color: var(--ink-dark);
+    }
+
     /* ================= WORKSHOP 1-ON-1 ================= */
     .workshop-box {
       background-color: var(--bg-black);
       color: var(--ink-white);
-      padding: 40px 36px;
+      padding: 36px 28px;
       display: grid;
       grid-template-columns: 1.45fr 1fr;
-      gap: 36px;
+      gap: 32px;
       align-items: center;
-      border: 1px solid var(--bg-black);
     }
 
-    .workshop-badge {
+    .workshop-tag {
       display: inline-block;
       background-color: var(--accent-teal);
       color: var(--ink-white);
-      padding: 5px 10px;
-      font-size: 11px;
-      line-height: 14px;
+      padding: 4px 8px;
+      font-size: 12px;
+      line-height: 16px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.02em;
       margin-bottom: 18px;
     }
 
     .workshop-title {
       font-family: var(--font-display);
-      font-size: clamp(38px, 5vw, 60px);
-      line-height: 0.98;
+      font-size: clamp(44px, 5.2vw, 68px);
+      line-height: 0.94;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: -0.02em;
+      letter-spacing: -1.2px;
       color: var(--ink-white);
     }
 
+    .workshop-title-inner {
+      display: block;
+      transform-origin: left top;
+      transform: scaleX(0.8);
+      width: 125%;
+    }
+
     .workshop-desc {
-      margin-top: 18px;
-      font-size: 15px;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.84);
-      max-width: 620px;
+      margin-top: 20px;
+      font-size: 14px;
+      line-height: 21px;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 580px;
     }
 
     .workshop-cta-col {
       border-left: 1px solid var(--line-dark);
-      padding-left: 36px;
+      padding-left: 32px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .workshop-price-row {
@@ -577,44 +729,29 @@
     }
 
     .workshop-price-current {
-      font-family: var(--font-display);
-      font-size: 56px;
-      line-height: 1.0;
+      font-family: var(--font-body);
+      font-size: 48px;
+      line-height: 48px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -1.5px;
       color: var(--ink-white);
     }
 
     .workshop-price-old {
-      font-size: 20px;
+      font-size: 18px;
       text-decoration: line-through;
       color: var(--ink-muted);
     }
 
     .workshop-note {
       font-size: 13px;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.68);
-    }
-
-    .workshop-btn {
-      background-color: var(--accent-teal);
-      color: var(--ink-white);
-      border: 1px solid var(--accent-teal);
-    }
-
-    .workshop-btn:hover {
-      background-color: var(--bg-white);
-      color: var(--ink-dark);
-      border-color: var(--bg-white);
+      line-height: 18px;
+      color: rgba(255, 255, 255, 0.7);
     }
 
     .workshop-tg-link {
       font-size: 13px;
       color: rgba(255, 255, 255, 0.72);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       transition: color 160ms ease;
     }
 
@@ -622,61 +759,57 @@
       color: var(--ink-white);
     }
 
-    /* ================= PAYMENT STEPS (YUKASSA) ================= */
+    /* ================= PAYMENT STEPS (ЮKASSA) ================= */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line-paper);
-      border-left: 1px solid var(--line-paper);
-      background-color: var(--bg-white);
-      margin-bottom: 72px;
+      gap: 16px;
+      margin-bottom: 64px;
     }
 
     .step-card {
-      padding: 26px 24px;
-      border-right: 1px solid var(--line-paper);
-      border-bottom: 1px solid var(--line-paper);
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-paper);
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
     .step-num {
-      font-family: var(--font-display);
-      font-size: 36px;
-      line-height: 1.0;
+      font-family: var(--font-body);
+      font-size: 32px;
+      line-height: 32px;
       font-weight: 700;
+      letter-spacing: -1px;
       color: var(--accent-teal);
-      letter-spacing: -0.02em;
     }
 
     .step-text {
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 20px;
       color: var(--ink-graphite);
     }
 
-    /* ================= FOOTER (YUKASSA REQUISITES) ================= */
+    /* ================= FOOTER ================= */
     .site-footer {
       background-color: var(--bg-black);
       color: var(--ink-light);
-      padding: 40px 0 44px;
-      border-top: 1px solid var(--line-dark);
+      padding: 32px 0 36px;
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr;
-      gap: 28px;
-      align-items: start;
-      padding-bottom: 28px;
+      gap: 24px;
+      padding-bottom: 24px;
       border-bottom: 1px solid var(--line-dark);
     }
 
     .footer-brand {
       font-family: var(--font-display);
-      font-size: 28px;
-      line-height: 1.0;
+      font-size: 34px;
+      line-height: 1;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: -0.02em;
@@ -685,65 +818,63 @@
 
     .footer-requisites {
       font-size: 13px;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.82);
+      line-height: 20px;
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .footer-contacts {
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 13px;
-      line-height: 1.65;
+      line-height: 20px;
       color: var(--ink-muted);
     }
 
     .footer-contacts a {
       color: var(--ink-white);
       border-bottom: 1px solid var(--line-dark);
-      transition: border-color 160ms ease, color 160ms ease;
     }
 
     .footer-contacts a:hover {
-      color: #20B8C9;
-      border-color: #20B8C9;
+      color: #2ce0d0;
     }
 
     .footer-docs {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 10px;
+      gap: 8px;
     }
 
     .footer-doc-link {
+      height: 40px;
+      min-width: 250px;
+      padding: 0 14px;
+      background-color: var(--bg-pale);
+      color: var(--ink-dark);
       font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-white);
-      padding: 8px 14px;
-      border: 1px solid var(--line-dark);
-      min-width: 240px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      transition: background-color 160ms ease, border-color 160ms ease;
+      transition: background-color 160ms ease, color 160ms ease;
     }
 
     .footer-doc-link:hover {
       background-color: var(--accent-teal);
-      border-color: var(--accent-teal);
+      color: var(--ink-white);
     }
 
     .footer-bottom {
-      padding-top: 20px;
+      padding-top: 18px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       font-size: 12px;
       color: var(--ink-muted);
     }
 
-    /* ================= LEGAL MODAL ================= */
+    /* ================= MODAL ================= */
     .modal {
       position: fixed;
       inset: 0;
@@ -761,7 +892,7 @@
     .modal-backdrop {
       position: absolute;
       inset: 0;
-      background-color: rgba(13, 13, 15, 0.82);
+      background-color: rgba(13, 13, 15, 0.86);
     }
 
     .modal-box {
@@ -770,7 +901,7 @@
       width: 100%;
       max-width: 720px;
       max-height: 86vh;
-      background-color: var(--bg-white);
+      background-color: var(--bg-paper);
       border: 1px solid var(--ink-dark);
       display: flex;
       flex-direction: column;
@@ -780,59 +911,116 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 20px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--line-paper);
-      background-color: var(--bg-paper);
     }
 
     .modal-title {
       font-family: var(--font-display);
       font-size: 24px;
-      line-height: 1.0;
+      line-height: 1;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: -0.02em;
     }
 
     .modal-close {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 16px;
-      border: 1px solid var(--line-paper);
       transition: background-color 150ms ease, color 150ms ease;
     }
 
     .modal-close:hover {
       background-color: var(--bg-black);
       color: var(--ink-white);
-      border-color: var(--bg-black);
     }
 
     .modal-body {
-      padding: 22px 20px;
+      padding: 20px 16px;
       overflow-y: auto;
       font-size: 13px;
-      line-height: 1.65;
+      line-height: 20px;
       color: var(--ink-graphite);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .modal-body h4 {
       color: var(--ink-dark);
       font-size: 14px;
-      font-weight: 700;
       margin-top: 6px;
     }
 
-    /* ================= RESPONSIVE (MOBILE-FIRST COLLAPSE) ================= */
+    /* ================= MOTION / REVEALS (как на главной) ================= */
+    .js-ready .reveal-clip-bottom {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 680ms var(--ease-out);
+    }
+    .js-ready .reveal-clip-bottom.is-visible {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .js-ready .reveal-rise {
+      transform: translateY(105%);
+      transition: transform 600ms var(--ease-out);
+    }
+    .js-ready .reveal-rise.is-visible {
+      transform: translateY(0);
+    }
+
+    .js-ready .hero-title-inner.reveal-rise {
+      transform: scaleX(0.78) translateY(105%);
+    }
+    .js-ready .hero-title-inner.reveal-rise.is-visible {
+      transform: scaleX(0.78) translateY(0);
+    }
+
+    .js-ready .reveal-fade {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 480ms ease, transform 480ms var(--ease-out);
+    }
+    .js-ready .reveal-fade.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-ready .section-label::before,
+    .js-ready .hero-menu-row::before {
+      transform: scaleX(0);
+      transition: transform 600ms var(--ease-out);
+    }
+    .js-ready .section-label.is-visible::before,
+    .js-ready .hero-menu-row.is-visible::before {
+      transform: scaleX(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track, .status-dot { animation: none; }
+      .js-ready .reveal-clip-bottom,
+      .js-ready .reveal-rise,
+      .js-ready .reveal-fade,
+      .js-ready .section-label::before,
+      .js-ready .hero-menu-row::before {
+        clip-path: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+      }
+      .js-ready .hero-title-inner.reveal-rise {
+        transform: scaleX(0.78) !important;
+      }
+    }
+
+    /* ================= RESPONSIVE ================= */
     @media (max-width: 960px) {
-      .hero-grid {
+      .hero {
         grid-template-columns: 1fr;
+        gap: 20px;
       }
 
       .tariffs-grid {
@@ -854,6 +1042,7 @@
 
       .steps-grid {
         grid-template-columns: 1fr;
+        gap: 10px;
       }
 
       .footer-grid {
@@ -869,13 +1058,14 @@
       }
     }
 
-    @media (max-width: 700px) {
-      .container {
-        padding: 0 16px;
+    @media (max-width: 800px) {
+      .sticky-link {
+        font-size: 11px;
+        height: 38px;
       }
 
-      .top-nav-inner {
-        min-height: 52px;
+      .meta-strip {
+        padding: 10px 0;
       }
 
       .back-link {
@@ -889,130 +1079,218 @@
       }
 
       .hero {
-        padding: 36px 0 8px;
+        padding: 24px 0 12px;
       }
 
-      .hero-subtitle {
-        font-size: 17px;
+      .hero-title {
+        font-size: clamp(54px, 15.5vw, 84px);
+        line-height: 0.9;
+        letter-spacing: -0.03em;
       }
 
-      .hero-actions .btn {
-        width: 100%;
+      .hero-title-inner,
+      .js-ready .hero-title-inner.reveal-rise.is-visible {
+        transform: scaleX(0.82);
       }
 
-      .section-block {
-        padding: 44px 0 0;
+      .hero-role {
+        font-size: 16px;
+        line-height: 21px;
       }
 
+      .section-label {
+        margin-top: 52px;
+        padding: 20px 0 18px;
+      }
+
+      .section-title-big {
+        font-size: 38px;
+      }
+
+      /* ЧТО ВНУТРИ КЛУБА — СТРОГО В 2 КОЛОНКИ ДАЖЕ НА ТЕЛЕФОНЕ */
       .inside-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
       }
 
       .inside-card {
-        padding: 22px 18px;
+        padding: 14px 12px;
+        gap: 10px;
       }
 
       .inside-title {
-        font-size: 26px;
+        font-size: 15px;
+        line-height: 17px;
+      }
+
+      .inside-num {
+        font-size: 11px;
+      }
+
+      .inside-desc {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      /* ТАРИФЫ — В 1 КОЛОНКУ НА ТЕЛЕФОНЕ */
+      .tariffs-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
       }
 
       .tariff-card {
-        padding: 24px 18px;
+        padding: 22px 18px;
+        gap: 22px;
+      }
+
+      .tariff-name {
+        font-size: 44px;
+        line-height: 41px;
       }
 
       .price-current {
-        font-size: 40px;
+        font-size: 36px;
+        line-height: 38px;
       }
 
       .workshop-price-current {
-        font-size: 46px;
-      }
-
-      .steps-grid {
-        margin-bottom: 48px;
+        font-size: 40px;
+        line-height: 40px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- ВЕРХНЯЯ НАВИГАЦИЯ -->
-  <header class="top-nav">
-    <div class="container top-nav-inner">
+  <!-- ПОЛОСКА ПРОГРЕССА ЧТЕНИЯ -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- УМНАЯ НАВИГАЦИЯ (выезжает при скролле) -->
+  <nav class="sticky-nav" id="sticky-nav" aria-label="Навигация по странице">
+    <div class="container sticky-nav-inner">
+      <a href="#about" class="sticky-link" data-nav="about">Внутри</a>
+      <a href="#tariffs" class="sticky-link" data-nav="tariffs">Тарифы</a>
+      <a href="#workshop" class="sticky-link" data-nav="workshop">Воркшоп</a>
+      <a href="#payment-info" class="sticky-link" data-nav="payment-info">Оплата</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- ВЕРХНЯЯ НАВИГАЦИЯ -->
+    <header class="meta-strip">
       <a href="index.html" class="back-link">
         <span class="back-arrow" aria-hidden="true">←</span>
         <span>На&nbsp;главную</span>
       </a>
 
-      <div class="status-badge" aria-label="Статус предложения">
+      <div class="status-badge">
         <span class="status-dot" aria-hidden="true"></span>
         <span>Спеццена: 48&nbsp;часов</span>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <!-- БЛОК HERO -->
-    <section class="hero" aria-label="О Закрытом AI-клубе">
-      <div class="hero-eyebrow">troowayy / обучение AI-видео</div>
-      <h1 class="hero-title">ЗАКРЫТЫЙ AI-КЛУБ<br>«НЕЙРОТРУ»</h1>
+    <!-- HERO -->
+    <section class="hero" aria-label="Закрытый AI-клуб НЕЙРОТРУ">
+      <div>
+        <div class="hero-eyebrow reveal-fade" data-load-reveal="0">troowayy / обучение AI-видео</div>
+        <h1 class="hero-title">
+          <span class="hero-title-line">
+            <span class="hero-title-inner reveal-rise" data-load-reveal="100">ЗАКРЫТЫЙ</span>
+          </span>
+          <span class="hero-title-line">
+            <span class="hero-title-inner reveal-rise" data-load-reveal="180">AI-КЛУБ</span>
+          </span>
+          <span class="hero-title-line">
+            <span class="hero-title-inner reveal-rise" data-load-reveal="260">«НЕЙРОТРУ»</span>
+          </span>
+        </h1>
+      </div>
 
-      <div class="hero-grid">
-        <div class="hero-subtitle">
-          <p>Учимся делать качественные AI-видео (реализм, мультфильмы) без&nbsp;дорогих подписок и&nbsp;вместе выходим на&nbsp;клиентов.</p>
-          <div class="hero-actions">
-            <a href="#tariffs" class="btn btn-teal">
-              <span>Выбрать тариф клуба</span>
-              <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="#workshop" class="btn btn-outline">
-              <span>Воркшоп 1-на-1</span>
-              <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
+      <div class="hero-side reveal-fade" data-load-reveal="340">
+        <p class="hero-role">Учимся делать качественные AI-видео (реализм, мультфильмы) без&nbsp;дорогих подписок и&nbsp;вместе выходим на&nbsp;клиентов.</p>
+
+        <div class="hero-callout">
+          Камерный формат без&nbsp;инфошума и&nbsp;1&nbsp;000 сообщений в&nbsp;день. Интерактивная База знаний + закрытый чат с&nbsp;разборами.
         </div>
 
-        <aside class="hero-callout" aria-label="Формат клуба">
-          <span class="hero-callout-label">Формат комьюнити</span>
-          <p>Камерный формат без&nbsp;инфошума и&nbsp;1&nbsp;000 сообщений в&nbsp;день. Интерактивная База знаний + закрытый чат с&nbsp;разборами.</p>
-        </aside>
+        <nav class="hero-menu" aria-label="Быстрые переходы">
+          <a href="#about" class="hero-menu-row" data-load-reveal="400">
+            <span>Что внутри клуба</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <polyline points="14 6 20 12 14 18"></polyline>
+            </svg>
+          </a>
+          <a href="#tariffs" class="hero-menu-row" data-load-reveal="460">
+            <span>Тарифы клуба (от&nbsp;1&nbsp;990&nbsp;₽)</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <polyline points="14 6 20 12 14 18"></polyline>
+            </svg>
+          </a>
+          <a href="#workshop" class="hero-menu-row" data-load-reveal="520">
+            <span>Персональный воркшоп 1-на-1</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <polyline points="14 6 20 12 14 18"></polyline>
+            </svg>
+          </a>
+        </nav>
       </div>
     </section>
+  </div>
 
-    <!-- БЛОК: ЧТО ВНУТРИ КЛУБА -->
-    <section class="section-block" id="about" aria-labelledby="heading-about">
-      <div class="section-label">
-        <span class="section-dot" aria-hidden="true"></span>
-        <h2 class="section-title" id="heading-about">Что внутри клуба</h2>
+  <!-- БЕГУЩАЯ СТРОКА В ШВЕЙЦАРСКОМ СТИЛЕ -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">БЮДЖЕТНЫЕ СВЯЗКИ <span class="ticker-dot"></span></span>
+      <span class="ticker-item">РЕАЛИЗМ И МУЛЬТФИЛЬМЫ <span class="ticker-dot"></span></span>
+      <span class="ticker-item">БАЗА ЗНАНИЙ И ПРОМПТЫ <span class="ticker-dot"></span></span>
+      <span class="ticker-item">ЕЖЕНЕДЕЛЬНЫЕ РАЗБОРЫ <span class="ticker-dot"></span></span>
+      <span class="ticker-item">ВЫХОД НА КЛИЕНТОВ <span class="ticker-dot"></span></span>
+      <span class="ticker-item">БЮДЖЕТНЫЕ СВЯЗКИ <span class="ticker-dot"></span></span>
+      <span class="ticker-item">РЕАЛИЗМ И МУЛЬТФИЛЬМЫ <span class="ticker-dot"></span></span>
+      <span class="ticker-item">БАЗА ЗНАНИЙ И ПРОМПТЫ <span class="ticker-dot"></span></span>
+      <span class="ticker-item">ЕЖЕНЕДЕЛЬНЫЕ РАЗБОРЫ <span class="ticker-dot"></span></span>
+      <span class="ticker-item">ВЫХОД НА КЛИЕНТОВ <span class="ticker-dot"></span></span>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 01. ЧТО ВНУТРИ КЛУБА (ВСЕГДА 2 КОЛОНКИ) -->
+    <section id="about" aria-labelledby="heading-about">
+      <div class="section-label" data-scroll-reveal>
+        <span class="section-audience">01 / Что вы получите</span>
+        <h2 class="section-title-big" id="heading-about">ЧТО ВНУТРИ КЛУБА</h2>
       </div>
 
       <div class="inside-grid">
-        <article class="inside-card">
-          <div class="inside-head">
+        <article class="inside-card reveal-fade" data-scroll-reveal data-stagger="0">
+          <div class="inside-top">
             <h3 class="inside-title">Бюджетные связки</h3>
             <span class="inside-num">01</span>
           </div>
           <p class="inside-desc">Показываю, как создавать крутые ролики без&nbsp;дорогих зарубежных подписок и&nbsp;больших вложений.</p>
         </article>
 
-        <article class="inside-card">
-          <div class="inside-head">
+        <article class="inside-card reveal-fade" data-scroll-reveal data-stagger="70">
+          <div class="inside-top">
             <h3 class="inside-title">Большие разборы</h3>
             <span class="inside-num">02</span>
           </div>
           <p class="inside-desc">Подробные видео-уроки раз в&nbsp;2&nbsp;недели: инструменты, практика, дизайн-фишки и&nbsp;поиск клиентов.</p>
         </article>
 
-        <article class="inside-card">
-          <div class="inside-head">
+        <article class="inside-card reveal-fade" data-scroll-reveal data-stagger="140">
+          <div class="inside-top">
             <h3 class="inside-title">Интерактивная База знаний</h3>
             <span class="inside-num">03</span>
           </div>
           <p class="inside-desc">Все уроки, ссылки на&nbsp;нейросети и&nbsp;готовые промпты в&nbsp;одном месте, ничего не&nbsp;нужно искать в&nbsp;чате.</p>
         </article>
 
-        <article class="inside-card">
-          <div class="inside-head">
+        <article class="inside-card reveal-fade" data-scroll-reveal data-stagger="210">
+          <div class="inside-top">
             <h3 class="inside-title">Камерный чат и&nbsp;разборы</h3>
             <span class="inside-num">04</span>
           </div>
@@ -1021,23 +1299,23 @@
       </div>
     </section>
 
-    <!-- БЛОК: ТАРИФЫ КЛУБА -->
-    <section class="section-block" id="tariffs" aria-labelledby="heading-tariffs">
-      <div class="section-label">
-        <span class="section-dot" aria-hidden="true"></span>
-        <h2 class="section-title" id="heading-tariffs">Тарифы клуба</h2>
+    <!-- 02. ТАРИФЫ КЛУБА (1 КОЛОНКА НА МОБИЛЬНОМ, 3 НА ДЕСКТОПЕ) -->
+    <section id="tariffs" aria-labelledby="heading-tariffs">
+      <div class="section-label" data-scroll-reveal>
+        <span class="section-audience section-audience--accent">02 / Доступ в&nbsp;клуб «НЕЙРОТРУ»</span>
+        <h2 class="section-title-big" id="heading-tariffs">ТАРИФЫ КЛУБА</h2>
       </div>
 
-      <div class="promo-banner">
-        <span>Спеццена действует только <strong>48&nbsp;часов</strong> после старта (далее цена вырастет до&nbsp;2&nbsp;500&nbsp;₽/мес).</span>
+      <div class="promo-banner reveal-fade" data-scroll-reveal>
+        Спеццена действует только <strong>48&nbsp;часов</strong> после старта (далее цена вырастет до&nbsp;2&nbsp;500&nbsp;₽/мес).
       </div>
 
       <div class="tariffs-grid">
         <!-- Тариф 1 -->
-        <article class="tariff-card">
+        <article class="tariff-card reveal-clip-bottom" data-scroll-reveal data-stagger="0">
           <div>
-            <span class="tariff-badge">ПЕРВЫЕ 48 ЧАСОВ</span>
-            <h3 class="tariff-name">1 МЕСЯЦ</h3>
+            <span class="card-tag">ПЕРВЫЕ 48 ЧАСОВ</span>
+            <h3 class="tariff-name"><span class="tariff-name-inner">1 МЕСЯЦ</span></h3>
 
             <div class="tariff-price-block">
               <div class="price-row">
@@ -1050,17 +1328,20 @@
             <p class="tariff-desc">Полный доступ к&nbsp;Базе знаний, урокам и&nbsp;закрытому чату на&nbsp;30&nbsp;дней.</p>
           </div>
 
-          <a href="#pay-1m" class="btn btn-black btn-full">
+          <a href="#pay-1m" class="btn-black">
             <span>Оплатить 1&nbsp;990&nbsp;₽</span>
-            <span class="btn-arrow" aria-hidden="true">→</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <polyline points="14 6 20 12 14 18"></polyline>
+            </svg>
           </a>
         </article>
 
         <!-- Тариф 2 (Выделенный) -->
-        <article class="tariff-card tariff-card--featured">
+        <article class="tariff-card tariff-card--featured reveal-clip-bottom" data-scroll-reveal data-stagger="100">
           <div>
-            <span class="tariff-badge">ВЫГОДНО</span>
-            <h3 class="tariff-name">3 МЕСЯЦА</h3>
+            <span class="card-tag">ВЫГОДНО</span>
+            <h3 class="tariff-name"><span class="tariff-name-inner">3 МЕСЯЦА</span></h3>
 
             <div class="tariff-price-block">
               <div class="price-row">
@@ -1073,17 +1354,20 @@
             <p class="tariff-desc">Полный доступ на&nbsp;3&nbsp;месяца: пройдёте путь от&nbsp;настройки нейросетей до&nbsp;первых клиентов.</p>
           </div>
 
-          <a href="#pay-3m" class="btn btn-invert-on-teal btn-full">
+          <a href="#pay-3m" class="btn-black">
             <span>Оплатить 5&nbsp;490&nbsp;₽</span>
-            <span class="btn-arrow" aria-hidden="true">→</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <polyline points="14 6 20 12 14 18"></polyline>
+            </svg>
           </a>
         </article>
 
         <!-- Тариф 3 -->
-        <article class="tariff-card">
+        <article class="tariff-card reveal-clip-bottom" data-scroll-reveal data-stagger="200">
           <div>
-            <span class="tariff-badge">МАКСИМУМ</span>
-            <h3 class="tariff-name">6 МЕСЯЦЕВ</h3>
+            <span class="card-tag">МАКСИМУМ</span>
+            <h3 class="tariff-name"><span class="tariff-name-inner">6 МЕСЯЦЕВ</span></h3>
 
             <div class="tariff-price-block">
               <div class="price-row">
@@ -1096,25 +1380,30 @@
             <p class="tariff-desc">Полгода внутри комьюнити, все обновления нейросетей, разборы и&nbsp;скрипты.</p>
           </div>
 
-          <a href="#pay-6m" class="btn btn-black btn-full">
+          <a href="#pay-6m" class="btn-black">
             <span>Оплатить 9&nbsp;990&nbsp;₽</span>
-            <span class="btn-arrow" aria-hidden="true">→</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <polyline points="14 6 20 12 14 18"></polyline>
+            </svg>
           </a>
         </article>
       </div>
     </section>
 
-    <!-- БЛОК: ПЕРСОНАЛЬНЫЙ ВОРКШОП 1-НА-1 -->
-    <section class="section-block" id="workshop" aria-labelledby="heading-workshop">
-      <div class="section-label">
-        <span class="section-dot" aria-hidden="true"></span>
-        <h2 class="section-title" id="heading-workshop">Индивидуальная работа</h2>
+    <!-- 03. ПЕРСОНАЛЬНЫЙ ВОРКШОП 1-НА-1 -->
+    <section id="workshop" aria-labelledby="heading-workshop">
+      <div class="section-label" data-scroll-reveal>
+        <span class="section-audience">03 / Индивидуальная работа</span>
+        <h2 class="section-title-big" id="heading-workshop">ВОРКШОП 1-НА-1</h2>
       </div>
 
-      <article class="workshop-box">
+      <article class="workshop-box reveal-clip-bottom" data-scroll-reveal>
         <div>
-          <span class="workshop-badge">ТОЛЬКО 2 МЕСТА ПО&nbsp;СТАРТОВОЙ ЦЕНЕ</span>
-          <h3 class="workshop-title">ПЕРСОНАЛЬНЫЙ ВОРКШОП&nbsp;1-НА-1</h3>
+          <span class="workshop-tag">ТОЛЬКО 2 МЕСТА ПО&nbsp;СТАРТОВОЙ ЦЕНЕ</span>
+          <h3 class="workshop-title">
+            <span class="workshop-title-inner">ПЕРСОНАЛЬНЫЙ<br>ВОРКШОП 1-НА-1</span>
+          </h3>
           <p class="workshop-desc">Не&nbsp;просто консультация, а&nbsp;плотная практическая проработка на&nbsp;вашем конкретном проекте (1,5–2&nbsp;часа): разбор визуала глазами дизайнера + совместная сборка AI-ролика с&nbsp;нуля + запись встречи, база промптов, неделя поддержки и&nbsp;1&nbsp;месяц клуба в&nbsp;подарок.</p>
         </div>
 
@@ -1127,37 +1416,40 @@
             <p class="workshop-note">Включает 1&nbsp;месяц доступа в&nbsp;клуб «НЕЙРОТРУ» и&nbsp;неделю личной поддержки.</p>
           </div>
 
-          <a href="#pay-workshop" class="btn workshop-btn btn-full">
+          <a href="#pay-workshop" class="btn-black btn-teal">
             <span>Оплатить / Записаться</span>
-            <span class="btn-arrow" aria-hidden="true">→</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <polyline points="14 6 20 12 14 18"></polyline>
+            </svg>
           </a>
 
           <a href="https://t.me/trooway" target="_blank" rel="noopener noreferrer" class="workshop-tg-link">
-            <span>Задать вопрос в&nbsp;Telegram @trooway ↗</span>
+            Задать вопрос в&nbsp;Telegram @trooway ↗
           </a>
         </div>
       </article>
     </section>
 
-    <!-- БЛОК: КАК ПРОХОДИТ ОПЛАТА И ДОСТУП (ДЛЯ МОДЕРАЦИИ ЮKASSA) -->
-    <section class="section-block" id="payment-info" aria-labelledby="heading-payment">
-      <div class="section-label">
-        <span class="section-dot" aria-hidden="true"></span>
-        <h2 class="section-title" id="heading-payment">Как проходит оплата и&nbsp;доступ</h2>
+    <!-- 04. КАК ПРОХОДИТ ОПЛАТА И ДОСТУП (ЮKASSA) -->
+    <section id="payment-info" aria-labelledby="heading-payment">
+      <div class="section-label" data-scroll-reveal>
+        <span class="section-audience">04 / Безопасная оплата</span>
+        <h2 class="section-title-big" id="heading-payment">КАК ПРОХОДИТ ОПЛАТА</h2>
       </div>
 
       <div class="steps-grid">
-        <article class="step-card">
+        <article class="step-card reveal-fade" data-scroll-reveal data-stagger="0">
           <span class="step-num">01</span>
           <p class="step-text">Выбираете тариф и&nbsp;оплачиваете онлайн картой РФ или&nbsp;через&nbsp;СБП.</p>
         </article>
 
-        <article class="step-card">
+        <article class="step-card reveal-fade" data-scroll-reveal data-stagger="90">
           <span class="step-num">02</span>
           <p class="step-text">Сразу после оплаты открывается страница с&nbsp;формой и&nbsp;ссылкой на&nbsp;вход в&nbsp;закрытый клуб и&nbsp;Базу знаний.</p>
         </article>
 
-        <article class="step-card">
+        <article class="step-card reveal-fade" data-scroll-reveal data-stagger="180">
           <span class="step-num">03</span>
           <p class="step-text">Официальный чек автоматически приходит на&nbsp;указанную почту.</p>
         </article>
@@ -1213,6 +1505,47 @@
 
   <script>
     (function () {
+      // ================= ПОЛОСКА ПРОГРЕССА И УМНАЯ НАВИГАЦИЯ =================
+      var progressBar = document.getElementById('scroll-progress');
+      var stickyNav = document.getElementById('sticky-nav');
+      var navLinks = document.querySelectorAll('.sticky-link');
+      var sectionIds = ['about', 'tariffs', 'workshop', 'payment-info'];
+      var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+      function onScroll() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar && docHeight > 0) {
+          progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
+        }
+
+        if (stickyNav) {
+          if (scrollTop > 380) {
+            stickyNav.classList.add('is-visible');
+          } else {
+            stickyNav.classList.remove('is-visible');
+          }
+        }
+
+        var currentId = '';
+        var checkPos = scrollTop + 140;
+        sections.forEach(function (sec) {
+          if (sec.offsetTop <= checkPos) currentId = sec.id;
+        });
+
+        navLinks.forEach(function (link) {
+          if (link.getAttribute('data-nav') === currentId) {
+            link.classList.add('is-active');
+          } else {
+            link.classList.remove('is-active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // ================= ОФЕРТА И ПОЛИТИКА =================
       var LEGAL_DOCS = {
         oferta: {
           title: 'Публичная оферта',
@@ -1271,10 +1604,39 @@
       });
 
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-          closeLegalModal();
-        }
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeLegalModal();
       });
+
+      // ================= АНИМАЦИИ ПОЯВЛЕНИЯ (как на главной) =================
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      document.documentElement.classList.add('js-ready');
+
+      var loadEls = document.querySelectorAll('[data-load-reveal]');
+      requestAnimationFrame(function () {
+        loadEls.forEach(function (el) {
+          var delay = parseInt(el.getAttribute('data-load-reveal'), 10) || 0;
+          setTimeout(function () { el.classList.add('is-visible'); }, delay);
+        });
+      });
+
+      var scrollEls = document.querySelectorAll('[data-scroll-reveal]');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var target = entry.target;
+            var stagger = parseInt(target.getAttribute('data-stagger'), 10) || 0;
+            setTimeout(function () { target.classList.add('is-visible'); }, stagger);
+            observer.unobserve(target);
+          });
+        }, { threshold: 0.12 });
+
+        scrollEls.forEach(function (el) { observer.observe(el); });
+      } else {
+        scrollEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
     })();
   </script>
 </body>
