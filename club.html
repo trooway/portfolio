@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Закрытый AI-клуб «НЕЙРОТРУ» и воркшоп 1-на-1 — Дарья / troowayy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-paper: #F7F9FA;
+      --bg-white: #FFFFFF;
+      --bg-pale: #EEF2F4;
+      --bg-black: #0D0D0F;
+      --ink-dark: #0D0D0F;
+      --ink-graphite: #4A4F55;
+      --ink-muted: #767D82;
+      --ink-white: #FFFFFF;
+      --ink-light: #F7F9FA;
+      --accent-teal: #007B8A;
+      --accent-teal-hover: #00626E;
+      --line-paper: #D8DCE0;
+      --line-dark: #262A2E;
+      --font-display: 'Archivo Narrow', 'Arial Narrow', Arial, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= TOP NAVIGATION ================= */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-paper);
+      border-bottom: 1px solid var(--line-paper);
+    }
+
+    .top-nav-inner {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      padding: 8px 12px;
+      border: 1px solid var(--line-paper);
+      background-color: var(--bg-white);
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .back-link:hover {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+      border-color: var(--bg-black);
+    }
+
+    .back-arrow {
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .back-link:hover .back-arrow {
+      transform: translateX(-3px);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+      padding: 8px 14px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #20B8C9;
+      flex-shrink: 0;
+      animation: statusPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.8); }
+    }
+
+    /* ================= SECTION HEADERS ================= */
+    .section-block {
+      padding: 64px 0 0;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 0 24px;
+      border-top: 1px solid var(--line-paper);
+    }
+
+    .section-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-teal);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 1.0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding: 56px 0 16px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-teal);
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 8.2vw, 108px);
+      line-height: 0.96;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+      max-width: 1000px;
+    }
+
+    .hero-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-subtitle {
+      font-size: 20px;
+      line-height: 1.4;
+      font-weight: 500;
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-callout {
+      background-color: var(--bg-pale);
+      border: 1px solid var(--line-paper);
+      border-left: 3px solid var(--accent-teal);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .hero-callout-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-teal);
+    }
+
+    .hero-callout p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink-graphite);
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 48px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .btn-arrow {
+      transition: transform 160ms var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    .btn-teal {
+      background-color: var(--accent-teal);
+      color: var(--ink-white);
+      border: 1px solid var(--accent-teal);
+    }
+
+    .btn-teal:hover {
+      background-color: var(--bg-black);
+      border-color: var(--bg-black);
+      color: var(--ink-white);
+    }
+
+    .btn-black {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+      border: 1px solid var(--bg-black);
+    }
+
+    .btn-black:hover {
+      background-color: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: var(--ink-white);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-white);
+      color: var(--ink-dark);
+      border: 1px solid var(--ink-dark);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+    }
+
+    .btn-invert-on-teal {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+      border: 1px solid var(--bg-black);
+    }
+
+    .btn-invert-on-teal:hover {
+      background-color: var(--bg-white);
+      color: var(--ink-dark);
+      border-color: var(--bg-white);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* ================= INSIDE CLUB (2x2 GRID) ================= */
+    .inside-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--line-paper);
+      border-left: 1px solid var(--line-paper);
+      background-color: var(--bg-white);
+    }
+
+    .inside-card {
+      padding: 28px 24px;
+      border-right: 1px solid var(--line-paper);
+      border-bottom: 1px solid var(--line-paper);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .inside-card:nth-child(even) {
+      background-color: var(--bg-paper);
+    }
+
+    .inside-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .inside-num {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-teal);
+      letter-spacing: 0.02em;
+    }
+
+    .inside-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+    }
+
+    .inside-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-graphite);
+      max-width: 480px;
+    }
+
+    /* ================= TARIFFS ================= */
+    .promo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--bg-pale);
+      border: 1px solid var(--line-paper);
+      border-left: 3px solid var(--bg-black);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .promo-banner strong {
+      font-weight: 700;
+      color: var(--accent-teal);
+    }
+
+    .tariffs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .tariff-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--line-paper);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .tariff-card--featured {
+      background-color: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: var(--ink-white);
+    }
+
+    .tariff-badge {
+      display: inline-block;
+      padding: 5px 10px;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: var(--bg-pale);
+      color: var(--ink-dark);
+      border: 1px solid var(--line-paper);
+      margin-bottom: 18px;
+    }
+
+    .tariff-card--featured .tariff-badge {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+      border-color: var(--bg-black);
+    }
+
+    .tariff-name {
+      font-family: var(--font-display);
+      font-size: 42px;
+      line-height: 1.0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .tariff-price-block {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-paper);
+    }
+
+    .tariff-card--featured .tariff-price-block {
+      border-top-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .price-current {
+      font-family: var(--font-display);
+      font-size: 46px;
+      line-height: 1.0;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .price-old {
+      font-size: 18px;
+      line-height: 1.0;
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .tariff-card--featured .price-old {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .price-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-teal);
+    }
+
+    .tariff-card--featured .price-sub {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .tariff-desc {
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-graphite);
+    }
+
+    .tariff-card--featured .tariff-desc {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* ================= WORKSHOP 1-ON-1 ================= */
+    .workshop-box {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+      padding: 40px 36px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 36px;
+      align-items: center;
+      border: 1px solid var(--bg-black);
+    }
+
+    .workshop-badge {
+      display: inline-block;
+      background-color: var(--accent-teal);
+      color: var(--ink-white);
+      padding: 5px 10px;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 18px;
+    }
+
+    .workshop-title {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5vw, 60px);
+      line-height: 0.98;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--ink-white);
+    }
+
+    .workshop-desc {
+      margin-top: 18px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 620px;
+    }
+
+    .workshop-cta-col {
+      border-left: 1px solid var(--line-dark);
+      padding-left: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .workshop-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .workshop-price-current {
+      font-family: var(--font-display);
+      font-size: 56px;
+      line-height: 1.0;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-white);
+    }
+
+    .workshop-price-old {
+      font-size: 20px;
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .workshop-note {
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .workshop-btn {
+      background-color: var(--accent-teal);
+      color: var(--ink-white);
+      border: 1px solid var(--accent-teal);
+    }
+
+    .workshop-btn:hover {
+      background-color: var(--bg-white);
+      color: var(--ink-dark);
+      border-color: var(--bg-white);
+    }
+
+    .workshop-tg-link {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 160ms ease;
+    }
+
+    .workshop-tg-link:hover {
+      color: var(--ink-white);
+    }
+
+    /* ================= PAYMENT STEPS (YUKASSA) ================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line-paper);
+      border-left: 1px solid var(--line-paper);
+      background-color: var(--bg-white);
+      margin-bottom: 72px;
+    }
+
+    .step-card {
+      padding: 26px 24px;
+      border-right: 1px solid var(--line-paper);
+      border-bottom: 1px solid var(--line-paper);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      line-height: 1.0;
+      font-weight: 700;
+      color: var(--accent-teal);
+      letter-spacing: -0.02em;
+    }
+
+    .step-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-graphite);
+    }
+
+    /* ================= FOOTER (YUKASSA REQUISITES) ================= */
+    .site-footer {
+      background-color: var(--bg-black);
+      color: var(--ink-light);
+      padding: 40px 0 44px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 1.0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .footer-requisites {
+      font-size: 13px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .footer-contacts {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .footer-contacts a {
+      color: var(--ink-white);
+      border-bottom: 1px solid var(--line-dark);
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+
+    .footer-contacts a:hover {
+      color: #20B8C9;
+      border-color: #20B8C9;
+    }
+
+    .footer-docs {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .footer-doc-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-white);
+      padding: 8px 14px;
+      border: 1px solid var(--line-dark);
+      min-width: 240px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .footer-doc-link:hover {
+      background-color: var(--accent-teal);
+      border-color: var(--accent-teal);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* ================= LEGAL MODAL ================= */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.is-open {
+      display: flex;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(13, 13, 15, 0.82);
+    }
+
+    .modal-box {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      max-height: 86vh;
+      background-color: var(--bg-white);
+      border: 1px solid var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line-paper);
+      background-color: var(--bg-paper);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      border: 1px solid var(--line-paper);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .modal-close:hover {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+      border-color: var(--bg-black);
+    }
+
+    .modal-body {
+      padding: 22px 20px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-graphite);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-body h4 {
+      color: var(--ink-dark);
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    /* ================= RESPONSIVE (MOBILE-FIRST COLLAPSE) ================= */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tariffs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .workshop-box {
+        grid-template-columns: 1fr;
+        padding: 28px 20px;
+        gap: 24px;
+      }
+
+      .workshop-cta-col {
+        border-left: none;
+        border-top: 1px solid var(--line-dark);
+        padding-left: 0;
+        padding-top: 24px;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-docs {
+        align-items: flex-start;
+      }
+
+      .footer-doc-link {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .top-nav-inner {
+        min-height: 52px;
+      }
+
+      .back-link {
+        font-size: 12px;
+        padding: 7px 10px;
+      }
+
+      .status-badge {
+        font-size: 11px;
+        padding: 7px 10px;
+      }
+
+      .hero {
+        padding: 36px 0 8px;
+      }
+
+      .hero-subtitle {
+        font-size: 17px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .section-block {
+        padding: 44px 0 0;
+      }
+
+      .inside-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .inside-card {
+        padding: 22px 18px;
+      }
+
+      .inside-title {
+        font-size: 26px;
+      }
+
+      .tariff-card {
+        padding: 24px 18px;
+      }
+
+      .price-current {
+        font-size: 40px;
+      }
+
+      .workshop-price-current {
+        font-size: 46px;
+      }
+
+      .steps-grid {
+        margin-bottom: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ НАВИГАЦИЯ -->
+  <header class="top-nav">
+    <div class="container top-nav-inner">
+      <a href="index.html" class="back-link">
+        <span class="back-arrow" aria-hidden="true">←</span>
+        <span>На&nbsp;главную</span>
+      </a>
+
+      <div class="status-badge" aria-label="Статус предложения">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Спеццена: 48&nbsp;часов</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- БЛОК HERO -->
+    <section class="hero" aria-label="О Закрытом AI-клубе">
+      <div class="hero-eyebrow">troowayy / обучение AI-видео</div>
+      <h1 class="hero-title">ЗАКРЫТЫЙ AI-КЛУБ<br>«НЕЙРОТРУ»</h1>
+
+      <div class="hero-grid">
+        <div class="hero-subtitle">
+          <p>Учимся делать качественные AI-видео (реализм, мультфильмы) без&nbsp;дорогих подписок и&nbsp;вместе выходим на&nbsp;клиентов.</p>
+          <div class="hero-actions">
+            <a href="#tariffs" class="btn btn-teal">
+              <span>Выбрать тариф клуба</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#workshop" class="btn btn-outline">
+              <span>Воркшоп 1-на-1</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-callout" aria-label="Формат клуба">
+          <span class="hero-callout-label">Формат комьюнити</span>
+          <p>Камерный формат без&nbsp;инфошума и&nbsp;1&nbsp;000 сообщений в&nbsp;день. Интерактивная База знаний + закрытый чат с&nbsp;разборами.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- БЛОК: ЧТО ВНУТРИ КЛУБА -->
+    <section class="section-block" id="about" aria-labelledby="heading-about">
+      <div class="section-label">
+        <span class="section-dot" aria-hidden="true"></span>
+        <h2 class="section-title" id="heading-about">Что внутри клуба</h2>
+      </div>
+
+      <div class="inside-grid">
+        <article class="inside-card">
+          <div class="inside-head">
+            <h3 class="inside-title">Бюджетные связки</h3>
+            <span class="inside-num">01</span>
+          </div>
+          <p class="inside-desc">Показываю, как создавать крутые ролики без&nbsp;дорогих зарубежных подписок и&nbsp;больших вложений.</p>
+        </article>
+
+        <article class="inside-card">
+          <div class="inside-head">
+            <h3 class="inside-title">Большие разборы</h3>
+            <span class="inside-num">02</span>
+          </div>
+          <p class="inside-desc">Подробные видео-уроки раз в&nbsp;2&nbsp;недели: инструменты, практика, дизайн-фишки и&nbsp;поиск клиентов.</p>
+        </article>
+
+        <article class="inside-card">
+          <div class="inside-head">
+            <h3 class="inside-title">Интерактивная База знаний</h3>
+            <span class="inside-num">03</span>
+          </div>
+          <p class="inside-desc">Все уроки, ссылки на&nbsp;нейросети и&nbsp;готовые промпты в&nbsp;одном месте, ничего не&nbsp;нужно искать в&nbsp;чате.</p>
+        </article>
+
+        <article class="inside-card">
+          <div class="inside-head">
+            <h3 class="inside-title">Камерный чат и&nbsp;разборы</h3>
+            <span class="inside-num">04</span>
+          </div>
+          <p class="inside-desc">Поддержка комьюнити и&nbsp;еженедельные разборы ваших работ от&nbsp;меня.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- БЛОК: ТАРИФЫ КЛУБА -->
+    <section class="section-block" id="tariffs" aria-labelledby="heading-tariffs">
+      <div class="section-label">
+        <span class="section-dot" aria-hidden="true"></span>
+        <h2 class="section-title" id="heading-tariffs">Тарифы клуба</h2>
+      </div>
+
+      <div class="promo-banner">
+        <span>Спеццена действует только <strong>48&nbsp;часов</strong> после старта (далее цена вырастет до&nbsp;2&nbsp;500&nbsp;₽/мес).</span>
+      </div>
+
+      <div class="tariffs-grid">
+        <!-- Тариф 1 -->
+        <article class="tariff-card">
+          <div>
+            <span class="tariff-badge">ПЕРВЫЕ 48 ЧАСОВ</span>
+            <h3 class="tariff-name">1 МЕСЯЦ</h3>
+
+            <div class="tariff-price-block">
+              <div class="price-row">
+                <span class="price-current">1&nbsp;990&nbsp;₽</span>
+                <span class="price-old">2&nbsp;500&nbsp;₽</span>
+              </div>
+              <p class="price-sub">Доступ на&nbsp;30&nbsp;дней</p>
+            </div>
+
+            <p class="tariff-desc">Полный доступ к&nbsp;Базе знаний, урокам и&nbsp;закрытому чату на&nbsp;30&nbsp;дней.</p>
+          </div>
+
+          <a href="#pay-1m" class="btn btn-black btn-full">
+            <span>Оплатить 1&nbsp;990&nbsp;₽</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Тариф 2 (Выделенный) -->
+        <article class="tariff-card tariff-card--featured">
+          <div>
+            <span class="tariff-badge">ВЫГОДНО</span>
+            <h3 class="tariff-name">3 МЕСЯЦА</h3>
+
+            <div class="tariff-price-block">
+              <div class="price-row">
+                <span class="price-current">5&nbsp;490&nbsp;₽</span>
+                <span class="price-old">7&nbsp;500&nbsp;₽</span>
+              </div>
+              <p class="price-sub">~1&nbsp;830&nbsp;₽ / мес</p>
+            </div>
+
+            <p class="tariff-desc">Полный доступ на&nbsp;3&nbsp;месяца: пройдёте путь от&nbsp;настройки нейросетей до&nbsp;первых клиентов.</p>
+          </div>
+
+          <a href="#pay-3m" class="btn btn-invert-on-teal btn-full">
+            <span>Оплатить 5&nbsp;490&nbsp;₽</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Тариф 3 -->
+        <article class="tariff-card">
+          <div>
+            <span class="tariff-badge">МАКСИМУМ</span>
+            <h3 class="tariff-name">6 МЕСЯЦЕВ</h3>
+
+            <div class="tariff-price-block">
+              <div class="price-row">
+                <span class="price-current">9&nbsp;990&nbsp;₽</span>
+                <span class="price-old">15&nbsp;000&nbsp;₽</span>
+              </div>
+              <p class="price-sub">~1&nbsp;665&nbsp;₽ / мес</p>
+            </div>
+
+            <p class="tariff-desc">Полгода внутри комьюнити, все обновления нейросетей, разборы и&nbsp;скрипты.</p>
+          </div>
+
+          <a href="#pay-6m" class="btn btn-black btn-full">
+            <span>Оплатить 9&nbsp;990&nbsp;₽</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- БЛОК: ПЕРСОНАЛЬНЫЙ ВОРКШОП 1-НА-1 -->
+    <section class="section-block" id="workshop" aria-labelledby="heading-workshop">
+      <div class="section-label">
+        <span class="section-dot" aria-hidden="true"></span>
+        <h2 class="section-title" id="heading-workshop">Индивидуальная работа</h2>
+      </div>
+
+      <article class="workshop-box">
+        <div>
+          <span class="workshop-badge">ТОЛЬКО 2 МЕСТА ПО&nbsp;СТАРТОВОЙ ЦЕНЕ</span>
+          <h3 class="workshop-title">ПЕРСОНАЛЬНЫЙ ВОРКШОП&nbsp;1-НА-1</h3>
+          <p class="workshop-desc">Не&nbsp;просто консультация, а&nbsp;плотная практическая проработка на&nbsp;вашем конкретном проекте (1,5–2&nbsp;часа): разбор визуала глазами дизайнера + совместная сборка AI-ролика с&nbsp;нуля + запись встречи, база промптов, неделя поддержки и&nbsp;1&nbsp;месяц клуба в&nbsp;подарок.</p>
+        </div>
+
+        <div class="workshop-cta-col">
+          <div>
+            <div class="workshop-price-row">
+              <span class="workshop-price-current">8&nbsp;490&nbsp;₽</span>
+              <span class="workshop-price-old">12&nbsp;000&nbsp;₽</span>
+            </div>
+            <p class="workshop-note">Включает 1&nbsp;месяц доступа в&nbsp;клуб «НЕЙРОТРУ» и&nbsp;неделю личной поддержки.</p>
+          </div>
+
+          <a href="#pay-workshop" class="btn workshop-btn btn-full">
+            <span>Оплатить / Записаться</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a href="https://t.me/trooway" target="_blank" rel="noopener noreferrer" class="workshop-tg-link">
+            <span>Задать вопрос в&nbsp;Telegram @trooway ↗</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- БЛОК: КАК ПРОХОДИТ ОПЛАТА И ДОСТУП (ДЛЯ МОДЕРАЦИИ ЮKASSA) -->
+    <section class="section-block" id="payment-info" aria-labelledby="heading-payment">
+      <div class="section-label">
+        <span class="section-dot" aria-hidden="true"></span>
+        <h2 class="section-title" id="heading-payment">Как проходит оплата и&nbsp;доступ</h2>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <p class="step-text">Выбираете тариф и&nbsp;оплачиваете онлайн картой РФ или&nbsp;через&nbsp;СБП.</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <p class="step-text">Сразу после оплаты открывается страница с&nbsp;формой и&nbsp;ссылкой на&nbsp;вход в&nbsp;закрытый клуб и&nbsp;Базу знаний.</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <p class="step-text">Официальный чек автоматически приходит на&nbsp;указанную почту.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР С ОБЯЗАТЕЛЬНЫМИ РЕКВИЗИТАМИ ДЛЯ ЮKASSA -->
+  <footer class="site-footer" id="requisites">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Дарья / troowayy</div>
+          <p class="footer-requisites">
+            Самозанятая (плательщик НПД): Тростина Дарья Владимировна &bull; ИНН:&nbsp;525629629960
+          </p>
+          <p class="footer-contacts">
+            Email: <a href="mailto:daryatroway@gmail.com">daryatroway@gmail.com</a> &bull;
+            Telegram: <a href="https://t.me/trooway" target="_blank" rel="noopener noreferrer">@trooway</a>
+          </p>
+        </div>
+
+        <div class="footer-docs">
+          <a href="#oferta" class="footer-doc-link" data-open-modal="oferta">
+            <span>Публичная оферта</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#privacy" class="footer-doc-link" data-open-modal="privacy">
+            <span>Политика конфиденциальности</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Дарья / troowayy. Все права защищены.</span>
+        <span>Безопасная онлайн-оплата через ЮKassa (банковские карты РФ, СБП)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ОФЕРТЫ И ПОЛИТИКИ -->
+  <div class="modal" id="legal-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="legal-modal-title">Документ</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="legal-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var LEGAL_DOCS = {
+        oferta: {
+          title: 'Публичная оферта',
+          html:
+            '<p>Настоящий документ является официальным предложением (публичной офертой) плательщика налога на&nbsp;профессиональный доход (самозанятой) <strong>Тростиной Дарьи Владимировны</strong> (ИНН 525629629960), далее — «Исполнитель», заключить договор на&nbsp;оказание информационно-консультационных услуг.</p>' +
+            '<h4>1. Предмет договора</h4>' +
+            '<p>Исполнитель предоставляет Заказчику доступ к&nbsp;материалам, урокам, интерактивной Базе знаний и&nbsp;закрытому чату AI-клуба «НЕЙРОТРУ» на&nbsp;оплаченный период (1, 3&nbsp;или&nbsp;6&nbsp;месяцев) либо проводит индивидуальный онлайн-воркшоп 1-на-1.</p>' +
+            '<h4>2. Порядок оплаты и&nbsp;предоставления доступа</h4>' +
+            '<p>Оплата производится онлайн банковской картой РФ или&nbsp;через&nbsp;СБП в&nbsp;размере 100% предоплаты. Доступ к&nbsp;клубу предоставляется сразу после подтверждения оплаты. Официальный чек направляется на&nbsp;электронную почту Заказчика.</p>' +
+            '<h4>3. Условия возврата</h4>' +
+            '<p>Запрос на&nbsp;возврат денежных средств направляется на&nbsp;электронную почту <a href="mailto:daryatroway@gmail.com">daryatroway@gmail.com</a>. Возврат осуществляется в&nbsp;соответствии с&nbsp;законодательством РФ за&nbsp;вычетом фактически оказанных услуг.</p>' +
+            '<h4>4. Реквизиты Исполнителя</h4>' +
+            '<p>Тростина Дарья Владимировна (самозанятая, плательщик НПД)<br>ИНН: 525629629960<br>Email: daryatroway@gmail.com<br>Telegram: @trooway</p>'
+        },
+        privacy: {
+          title: 'Политика конфиденциальности',
+          html:
+            '<p>Настоящая Политика обработки персональных данных составлена в&nbsp;соответствии с&nbsp;требованиями Федерального закона от&nbsp;27.07.2006 №&nbsp;152-ФЗ «О&nbsp;персональных данных» и&nbsp;действует в&nbsp;отношении всех данных, которые самозанятая <strong>Тростина Дарья Владимировна</strong> (ИНН 525629629960) может получить о&nbsp;пользователе.</p>' +
+            '<h4>1. Какие данные собираются</h4>' +
+            '<p>Имя, адрес электронной почты (для направления чека и&nbsp;доступа), никнейм в&nbsp;Telegram (для добавления в&nbsp;закрытый клуб и&nbsp;связи по&nbsp;воркшопу). Платёжные реквизиты банковских карт обрабатываются непосредственно платёжным сервисом ЮKassa и&nbsp;не&nbsp;хранятся на&nbsp;сайте.</p>' +
+            '<h4>2. Цели обработки</h4>' +
+            '<p>Предоставление доступа к&nbsp;оплаченным материалам клуба и&nbsp;проведение воркшопа, отправка кассового чека, обратная связь по&nbsp;вопросам обучения.</p>' +
+            '<h4>3. Контакты оператора</h4>' +
+            '<p>По&nbsp;всем вопросам, связанным с&nbsp;обработкой или&nbsp;удалением персональных данных, обращайтесь на&nbsp;почту <a href="mailto:daryatroway@gmail.com">daryatroway@gmail.com</a> или&nbsp;в&nbsp;Telegram @trooway.</p>'
+        }
+      };
+
+      var modal = document.getElementById('legal-modal');
+      var modalTitle = document.getElementById('legal-modal-title');
+      var modalBody = document.getElementById('legal-modal-body');
+
+      function openLegalModal(key) {
+        if (!LEGAL_DOCS[key]) return;
+        modalTitle.textContent = LEGAL_DOCS[key].title;
+        modalBody.innerHTML = LEGAL_DOCS[key].html;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeLegalModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          openLegalModal(link.getAttribute('data-open-modal'));
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (el) {
+        el.addEventListener('click', closeLegalModal);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeLegalModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
