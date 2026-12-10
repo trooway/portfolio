@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
-  <title>Закрытый AI-клуб «НЕЙРОТРУ» и воркшоп 1-на-1 — Дарья / troowayy</title>
+  <title>Закрытый AI-клуб «НЕЙРОТРУ» и воркшоп 1 на 1 — Дарья / troowayy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
@@ -78,6 +78,11 @@
       padding: 0 16px;
     }
 
+    /* Защита всех grid-детей от вылезания за границы экрана */
+    section, article, aside, .hero > div, .workshop-box > div, .tariff-card > div, .inside-card {
+      min-width: 0;
+    }
+
     /* ================= SCROLL PROGRESS BAR ================= */
     .scroll-progress {
       position: fixed;
@@ -90,7 +95,7 @@
       transition: width 80ms linear;
     }
 
-    /* ================= STICKY NAV (появляется при скролле) ================= */
+    /* ================= STICKY NAV ================= */
     .sticky-nav {
       position: fixed;
       top: 2px;
@@ -140,14 +145,14 @@
       color: var(--ink-white);
     }
 
-    /* ================= META STRIP (как на главной) ================= */
+    /* ================= META STRIP ================= */
     .meta-strip {
       padding: 12px 0;
       border-bottom: 1px solid var(--line-paper);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
 
     .back-link {
@@ -208,7 +213,7 @@
     .hero {
       padding: 36px 0 24px;
       display: grid;
-      grid-template-columns: 60% 40%;
+      grid-template-columns: 58% 42%;
       gap: 24px;
       align-items: end;
     }
@@ -224,11 +229,11 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(72px, 9.5vw, 146px);
+      font-size: clamp(64px, 9.2vw, 138px);
       line-height: 0.88;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.03em;
       color: var(--ink-dark);
     }
 
@@ -240,17 +245,15 @@
 
     .hero-title-inner {
       display: inline-block;
-      transform-origin: left top;
-      transform: scaleX(0.78);
-      white-space: nowrap;
+      max-width: 100%;
     }
 
     .hero-side {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
-      padding-bottom: 6px;
+      gap: 20px;
+      padding-bottom: 4px;
     }
 
     .hero-role {
@@ -270,8 +273,43 @@
       color: var(--ink-graphite);
     }
 
+    /* Мини-метрики клуба в стиле главной */
+    .club-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line-paper);
+      background-color: var(--bg-white);
+    }
+
+    .club-spec-item {
+      padding: 12px 10px;
+      border-right: 1px solid var(--line-paper);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .club-spec-item:last-child {
+      border-right: none;
+    }
+
+    .club-spec-val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+    }
+
+    .club-spec-label {
+      font-size: 11px;
+      line-height: 14px;
+      color: var(--ink-graphite);
+    }
+
     .hero-menu {
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .hero-menu-row {
@@ -318,7 +356,7 @@
       transform: translateX(4px);
     }
 
-    /* ================= SWISS TICKER (бегущая строка) ================= */
+    /* ================= SWISS TICKER ================= */
     .ticker-wrap {
       width: 100%;
       overflow: hidden;
@@ -327,7 +365,7 @@
       background-color: var(--bg-black);
       color: var(--ink-white);
       padding: 11px 0;
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
     .ticker-track {
@@ -366,7 +404,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* ================= SECTION LABELS (1-в-1 как на главной) ================= */
+    /* ================= SECTION LABELS ================= */
     .section-label {
       position: relative;
       display: flex;
@@ -417,23 +455,22 @@
       color: var(--ink-dark);
     }
 
-    /* ================= INSIDE CLUB (ВСЕГДА 2 КОЛОНКИ) ================= */
+    /* ================= INSIDE CLUB (СТРОГО РОВНЫЕ 2 КОЛОНКИ) ================= */
     .inside-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
+      align-items: stretch;
     }
 
     .inside-card {
-      background-color: var(--bg-paper);
+      background-color: var(--bg-white);
       border: 1px solid var(--line-paper);
       padding: 24px 20px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      position: relative;
-      transition: background-color 220ms ease, border-color 220ms ease, transform 220ms var(--ease-out);
+      justify-content: flex-start; /* Описание всегда строго сверху на одном уровне */
+      transition: border-color 200ms ease, transform 220ms var(--ease-out);
     }
 
     .inside-card:nth-child(2),
@@ -451,12 +488,16 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
+      min-height: 54px; /* Фиксированная высота шапки карточки для идеальной горизонтальной линии */
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line-paper);
     }
 
     .inside-title {
       font-family: var(--font-body);
-      font-size: 24px;
-      line-height: 26px;
+      font-size: 22px;
+      line-height: 25px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: -0.02em;
@@ -464,11 +505,13 @@
     }
 
     .inside-num {
-      font-size: 12px;
-      line-height: 14px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      line-height: 1;
       font-weight: 700;
       color: var(--accent-teal);
       flex-shrink: 0;
+      padding-top: 2px;
     }
 
     .inside-desc {
@@ -478,7 +521,7 @@
       max-width: 460px;
     }
 
-    /* ================= TARIFFS ================= */
+    /* ================= TARIFFS (С ГЕОМЕТРИЧЕСКИМИ ИКОНКАМИ) ================= */
     .promo-banner {
       background-color: var(--bg-pale);
       border: 1px solid var(--line-paper);
@@ -502,13 +545,14 @@
     }
 
     .tariff-card {
-      background-color: var(--bg-pale);
+      background-color: var(--bg-white);
       border: 1px solid var(--line-paper);
-      padding: 24px 20px;
+      padding: 22px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 28px;
+      gap: 24px;
+      position: relative;
       transition: transform 240ms var(--ease-out), border-color 200ms ease;
     }
 
@@ -527,60 +571,141 @@
       border-color: var(--bg-black);
     }
 
-    .card-tag {
-      display: inline-block;
-      padding: 4px 8px;
-      font-size: 12px;
-      line-height: 16px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      background-color: var(--bg-black);
-      color: var(--ink-white);
+    .tariff-card--max {
+      background-color: var(--bg-pale);
+      border-color: var(--ink-dark);
+    }
+
+    /* Шапка тарифа с бейджем и выразительной иконкой */
+    .tariff-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 18px;
     }
 
-    .tariff-card:not(.tariff-card--featured) .card-tag {
+    .tariff-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      padding: 4px 8px;
+      font-size: 11px;
+      line-height: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       background-color: var(--accent-teal);
+      color: var(--ink-white);
+    }
+
+    .tariff-card--featured .card-tag {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+    }
+
+    .tariff-card--max .card-tag {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+    }
+
+    .discount-tag {
+      display: inline-block;
+      padding: 4px 7px;
+      font-size: 11px;
+      line-height: 15px;
+      font-weight: 700;
+      border: 1px solid var(--line-paper);
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+    }
+
+    .tariff-card--featured .discount-tag {
+      border-color: rgba(255, 255, 255, 0.45);
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--ink-white);
+    }
+
+    .tariff-icon-box {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border: 1px solid var(--line-paper);
+      background-color: var(--bg-paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-dark);
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .tariff-card:hover .tariff-icon-box {
+      background-color: var(--bg-black);
+      border-color: var(--bg-black);
+      color: var(--ink-white);
+    }
+
+    .tariff-card--featured .tariff-icon-box {
+      border-color: rgba(255, 255, 255, 0.4);
+      background-color: rgba(13, 13, 15, 0.2);
+      color: var(--ink-white);
+    }
+
+    .tariff-card--featured:hover .tariff-icon-box {
+      background-color: var(--ink-white);
+      border-color: var(--ink-white);
+      color: var(--ink-dark);
+    }
+
+    .tariff-card--max .tariff-icon-box {
+      border-color: var(--ink-dark);
+      background-color: var(--bg-white);
+    }
+
+    .tariff-icon-box svg {
+      width: 22px;
+      height: 22px;
     }
 
     .tariff-name {
       font-family: var(--font-display);
-      font-size: 52px;
-      line-height: 48px;
+      font-size: 46px;
+      line-height: 0.96;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: -1px;
-    }
-
-    .tariff-name-inner {
-      display: block;
-      transform-origin: left top;
-      transform: scaleX(0.82);
-      width: 122%;
+      letter-spacing: -0.02em;
     }
 
     .tariff-price-block {
-      margin-top: 20px;
-      padding-top: 18px;
+      margin-top: 18px;
+      padding: 16px 0;
       border-top: 1px solid var(--line-paper);
+      border-bottom: 1px solid var(--line-paper);
     }
 
     .tariff-card--featured .tariff-price-block {
-      border-top-color: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .tariff-card--max .tariff-price-block {
+      border-color: rgba(13, 13, 15, 0.16);
     }
 
     .price-row {
       display: flex;
       align-items: baseline;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .price-current {
       font-family: var(--font-body);
-      font-size: 40px;
-      line-height: 42px;
+      font-size: 38px;
+      line-height: 40px;
       font-weight: 700;
       letter-spacing: -1.5px;
     }
@@ -614,18 +739,49 @@
     }
 
     .tariff-card--featured .tariff-desc {
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
     }
 
-    /* ================= BUTTONS (как на главной) ================= */
+    .tariff-perks {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--ink-dark);
+    }
+
+    .tariff-card--featured .tariff-perks {
+      color: var(--ink-white);
+    }
+
+    .tariff-perks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .perk-mark {
+      color: var(--accent-teal);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .tariff-card--featured .perk-mark {
+      color: var(--ink-white);
+    }
+
+    /* ================= BUTTONS ================= */
     .btn-black {
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      min-height: 46px;
+      min-height: 48px;
       width: 100%;
-      padding: 10px 16px;
+      padding: 12px 16px;
       background-color: var(--bg-black);
       color: var(--ink-white);
       font-size: 14px;
@@ -664,7 +820,7 @@
       color: var(--ink-dark);
     }
 
-    /* ================= WORKSHOP 1-ON-1 ================= */
+    /* ================= WORKSHOP 1 НА 1 (ЧИСТЫЕ ГРАНИЦЫ, БЕЗ ОБРЕЗАНИЯ) ================= */
     .workshop-box {
       background-color: var(--bg-black);
       color: var(--ink-white);
@@ -673,6 +829,8 @@
       grid-template-columns: 1.45fr 1fr;
       gap: 32px;
       align-items: center;
+      overflow: hidden;
+      width: 100%;
     }
 
     .workshop-tag {
@@ -680,37 +838,58 @@
       background-color: var(--accent-teal);
       color: var(--ink-white);
       padding: 4px 8px;
-      font-size: 12px;
-      line-height: 16px;
+      font-size: 11px;
+      line-height: 15px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.02em;
-      margin-bottom: 18px;
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+      max-width: 100%;
     }
 
     .workshop-title {
       font-family: var(--font-display);
-      font-size: clamp(44px, 5.2vw, 68px);
-      line-height: 0.94;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 0.96;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: -1.2px;
+      letter-spacing: -0.02em;
       color: var(--ink-white);
-    }
-
-    .workshop-title-inner {
-      display: block;
-      transform-origin: left top;
-      transform: scaleX(0.8);
-      width: 125%;
+      overflow-wrap: break-word;
     }
 
     .workshop-desc {
-      margin-top: 20px;
+      margin-top: 18px;
       font-size: 14px;
       line-height: 21px;
-      color: rgba(255, 255, 255, 0.85);
-      max-width: 580px;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .workshop-list {
+      list-style: none;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-dark);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 16px;
+      font-size: 13px;
+      line-height: 18px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .workshop-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .workshop-dot {
+      color: #2ce0d0;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     .workshop-cta-col {
@@ -719,6 +898,7 @@
       display: flex;
       flex-direction: column;
       gap: 18px;
+      width: 100%;
     }
 
     .workshop-price-row {
@@ -730,8 +910,8 @@
 
     .workshop-price-current {
       font-family: var(--font-body);
-      font-size: 48px;
-      line-height: 48px;
+      font-size: 46px;
+      line-height: 46px;
       font-weight: 700;
       letter-spacing: -1.5px;
       color: var(--ink-white);
@@ -744,14 +924,17 @@
     }
 
     .workshop-note {
+      margin-top: 10px;
       font-size: 13px;
-      line-height: 18px;
-      color: rgba(255, 255, 255, 0.7);
+      line-height: 19px;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 100%;
+      overflow-wrap: break-word;
     }
 
     .workshop-tg-link {
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.76);
       transition: color 160ms ease;
     }
 
@@ -768,7 +951,7 @@
     }
 
     .step-card {
-      background-color: var(--bg-paper);
+      background-color: var(--bg-white);
       border: 1px solid var(--line-paper);
       padding: 20px;
       display: flex;
@@ -955,7 +1138,7 @@
       margin-top: 6px;
     }
 
-    /* ================= MOTION / REVEALS (как на главной) ================= */
+    /* ================= MOTION / REVEALS ================= */
     .js-ready .reveal-clip-bottom {
       clip-path: inset(100% 0 0 0);
       transition: clip-path 680ms var(--ease-out);
@@ -970,13 +1153,6 @@
     }
     .js-ready .reveal-rise.is-visible {
       transform: translateY(0);
-    }
-
-    .js-ready .hero-title-inner.reveal-rise {
-      transform: scaleX(0.78) translateY(105%);
-    }
-    .js-ready .hero-title-inner.reveal-rise.is-visible {
-      transform: scaleX(0.78) translateY(0);
     }
 
     .js-ready .reveal-fade {
@@ -1011,9 +1187,6 @@
         opacity: 1 !important;
         transition: none !important;
       }
-      .js-ready .hero-title-inner.reveal-rise {
-        transform: scaleX(0.78) !important;
-      }
     }
 
     /* ================= RESPONSIVE ================= */
@@ -1029,15 +1202,15 @@
 
       .workshop-box {
         grid-template-columns: 1fr;
-        padding: 28px 20px;
-        gap: 24px;
+        padding: 26px 20px;
+        gap: 22px;
       }
 
       .workshop-cta-col {
         border-left: none;
         border-top: 1px solid var(--line-dark);
         padding-left: 0;
-        padding-top: 24px;
+        padding-top: 22px;
       }
 
       .steps-grid {
@@ -1083,19 +1256,22 @@
       }
 
       .hero-title {
-        font-size: clamp(54px, 15.5vw, 84px);
-        line-height: 0.9;
-        letter-spacing: -0.03em;
-      }
-
-      .hero-title-inner,
-      .js-ready .hero-title-inner.reveal-rise.is-visible {
-        transform: scaleX(0.82);
+        font-size: clamp(50px, 14vw, 76px);
+        line-height: 0.92;
+        letter-spacing: -0.025em;
       }
 
       .hero-role {
         font-size: 16px;
         line-height: 21px;
+      }
+
+      .club-spec-val {
+        font-size: 18px;
+      }
+
+      .club-spec-label {
+        font-size: 10px;
       }
 
       .section-label {
@@ -1107,24 +1283,31 @@
         font-size: 38px;
       }
 
-      /* ЧТО ВНУТРИ КЛУБА — СТРОГО В 2 КОЛОНКИ ДАЖЕ НА ТЕЛЕФОНЕ */
+      /* ЧТО ВНУТРИ КЛУБА — СТРОГО 2 КОЛОНКИ, ОПИСАНИЯ НА ОДНОЙ ЛИНИИ */
       .inside-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
       }
 
       .inside-card {
-        padding: 14px 12px;
-        gap: 10px;
+        padding: 14px 11px;
+        justify-content: flex-start;
+      }
+
+      .inside-top {
+        min-height: 52px; /* Обеспечивает старт текста описания на одном уровне в обоих столбцах */
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        gap: 6px;
       }
 
       .inside-title {
-        font-size: 15px;
-        line-height: 17px;
+        font-size: 14px;
+        line-height: 16px;
       }
 
       .inside-num {
-        font-size: 11px;
+        font-size: 12px;
       }
 
       .inside-desc {
@@ -1132,29 +1315,48 @@
         line-height: 16px;
       }
 
-      /* ТАРИФЫ — В 1 КОЛОНКУ НА ТЕЛЕФОНЕ */
+      /* ТАРИФЫ — 1 КОЛОНКА НА МОБИЛЬНОМ */
       .tariffs-grid {
         grid-template-columns: 1fr;
         gap: 12px;
       }
 
       .tariff-card {
-        padding: 22px 18px;
-        gap: 22px;
+        padding: 20px 16px;
+        gap: 20px;
+      }
+
+      .tariff-icon-box {
+        width: 40px;
+        height: 40px;
       }
 
       .tariff-name {
-        font-size: 44px;
-        line-height: 41px;
+        font-size: 40px;
       }
 
       .price-current {
+        font-size: 34px;
+        line-height: 36px;
+      }
+
+      /* ВОРКШОП НА МОБИЛЬНОМ — ВСЁ СТРОГО В ГРАНИЦАХ */
+      .workshop-box {
+        padding: 22px 16px;
+      }
+
+      .workshop-title {
         font-size: 36px;
-        line-height: 38px;
+        line-height: 0.96;
+      }
+
+      .workshop-list {
+        grid-template-columns: 1fr;
+        gap: 8px;
       }
 
       .workshop-price-current {
-        font-size: 40px;
+        font-size: 38px;
         line-height: 40px;
       }
     }
@@ -1206,30 +1408,45 @@
         </h1>
       </div>
 
-      <div class="hero-side reveal-fade" data-load-reveal="340">
+      <div class="hero-side reveal-fade" data-load-reveal="320">
         <p class="hero-role">Учимся делать качественные AI-видео (реализм, мультфильмы) без&nbsp;дорогих подписок и&nbsp;вместе выходим на&nbsp;клиентов.</p>
 
         <div class="hero-callout">
           Камерный формат без&nbsp;инфошума и&nbsp;1&nbsp;000 сообщений в&nbsp;день. Интерактивная База знаний + закрытый чат с&nbsp;разборами.
         </div>
 
+        <div class="club-specs">
+          <div class="club-spec-item">
+            <span class="club-spec-val">2 раза/мес</span>
+            <span class="club-spec-label">большие разборы</span>
+          </div>
+          <div class="club-spec-item">
+            <span class="club-spec-val">База</span>
+            <span class="club-spec-label">уроки и&nbsp;промпты</span>
+          </div>
+          <div class="club-spec-item">
+            <span class="club-spec-val">Камерно</span>
+            <span class="club-spec-label">чат и&nbsp;обратная связь</span>
+          </div>
+        </div>
+
         <nav class="hero-menu" aria-label="Быстрые переходы">
-          <a href="#about" class="hero-menu-row" data-load-reveal="400">
+          <a href="#about" class="hero-menu-row" data-load-reveal="380">
             <span>Что внутри клуба</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <polyline points="14 6 20 12 14 18"></polyline>
             </svg>
           </a>
-          <a href="#tariffs" class="hero-menu-row" data-load-reveal="460">
+          <a href="#tariffs" class="hero-menu-row" data-load-reveal="440">
             <span>Тарифы клуба (от&nbsp;1&nbsp;990&nbsp;₽)</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <polyline points="14 6 20 12 14 18"></polyline>
             </svg>
           </a>
-          <a href="#workshop" class="hero-menu-row" data-load-reveal="520">
-            <span>Персональный воркшоп 1-на-1</span>
+          <a href="#workshop" class="hero-menu-row" data-load-reveal="500">
+            <span>Персональный воркшоп 1&nbsp;на&nbsp;1</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <polyline points="14 6 20 12 14 18"></polyline>
@@ -1257,7 +1474,7 @@
   </div>
 
   <main class="container">
-    <!-- 01. ЧТО ВНУТРИ КЛУБА (ВСЕГДА 2 КОЛОНКИ) -->
+    <!-- 01. ЧТО ВНУТРИ КЛУБА (СТРОГО 2 КОЛОНКИ, ОПИСАНИЯ НА ОДНОМ УРОВНЕ) -->
     <section id="about" aria-labelledby="heading-about">
       <div class="section-label" data-scroll-reveal>
         <span class="section-audience">01 / Что вы получите</span>
@@ -1267,7 +1484,7 @@
       <div class="inside-grid">
         <article class="inside-card reveal-fade" data-scroll-reveal data-stagger="0">
           <div class="inside-top">
-            <h3 class="inside-title">Бюджетные связки</h3>
+            <h3 class="inside-title">Бюджетные<br>связки</h3>
             <span class="inside-num">01</span>
           </div>
           <p class="inside-desc">Показываю, как создавать крутые ролики без&nbsp;дорогих зарубежных подписок и&nbsp;больших вложений.</p>
@@ -1275,7 +1492,7 @@
 
         <article class="inside-card reveal-fade" data-scroll-reveal data-stagger="70">
           <div class="inside-top">
-            <h3 class="inside-title">Большие разборы</h3>
+            <h3 class="inside-title">Большие<br>разборы</h3>
             <span class="inside-num">02</span>
           </div>
           <p class="inside-desc">Подробные видео-уроки раз в&nbsp;2&nbsp;недели: инструменты, практика, дизайн-фишки и&nbsp;поиск клиентов.</p>
@@ -1283,23 +1500,23 @@
 
         <article class="inside-card reveal-fade" data-scroll-reveal data-stagger="140">
           <div class="inside-top">
-            <h3 class="inside-title">Интерактивная База знаний</h3>
+            <h3 class="inside-title">Интерактивная<br>База знаний</h3>
             <span class="inside-num">03</span>
           </div>
-          <p class="inside-desc">Все уроки, ссылки на&nbsp;нейросети и&nbsp;готовые промпты в&nbsp;одном месте, ничего не&nbsp;нужно искать в&nbsp;чате.</p>
+          <p class="inside-desc">Все уроки, ссылки на&nbsp;нейросети и&nbsp;готовые промпты в&nbsp;одном месте — ничего не&nbsp;нужно искать в&nbsp;чате.</p>
         </article>
 
         <article class="inside-card reveal-fade" data-scroll-reveal data-stagger="210">
           <div class="inside-top">
-            <h3 class="inside-title">Камерный чат и&nbsp;разборы</h3>
+            <h3 class="inside-title">Камерный чат<br>и&nbsp;разборы</h3>
             <span class="inside-num">04</span>
           </div>
-          <p class="inside-desc">Поддержка комьюнити и&nbsp;еженедельные разборы ваших работ от&nbsp;меня.</p>
+          <p class="inside-desc">Поддержка комьюнити и&nbsp;еженедельные разборы ваших работ лично от&nbsp;меня.</p>
         </article>
       </div>
     </section>
 
-    <!-- 02. ТАРИФЫ КЛУБА (1 КОЛОНКА НА МОБИЛЬНОМ, 3 НА ДЕСКТОПЕ) -->
+    <!-- 02. ТАРИФЫ КЛУБА (1 КОЛОНКА НА МОБИЛЬНОМ, 3 НА ДЕСКТОПЕ + ИКОНКИ) -->
     <section id="tariffs" aria-labelledby="heading-tariffs">
       <div class="section-label" data-scroll-reveal>
         <span class="section-audience section-audience--accent">02 / Доступ в&nbsp;клуб «НЕЙРОТРУ»</span>
@@ -1311,11 +1528,24 @@
       </div>
 
       <div class="tariffs-grid">
-        <!-- Тариф 1 -->
+        <!-- Тариф 1: 1 МЕСЯЦ -->
         <article class="tariff-card reveal-clip-bottom" data-scroll-reveal data-stagger="0">
           <div>
-            <span class="card-tag">ПЕРВЫЕ 48 ЧАСОВ</span>
-            <h3 class="tariff-name"><span class="tariff-name-inner">1 МЕСЯЦ</span></h3>
+            <div class="tariff-head">
+              <div class="tariff-badges">
+                <span class="card-tag">ПЕРВЫЕ 48 ЧАСОВ</span>
+                <span class="discount-tag">−20%</span>
+              </div>
+              <div class="tariff-icon-box" aria-hidden="true">
+                <!-- Геометрическая иконка: Старт / 1 модуль -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="4" y="4" width="16" height="16"></rect>
+                  <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>
+                </svg>
+              </div>
+            </div>
+
+            <h3 class="tariff-name">1 МЕСЯЦ</h3>
 
             <div class="tariff-price-block">
               <div class="price-row">
@@ -1326,6 +1556,11 @@
             </div>
 
             <p class="tariff-desc">Полный доступ к&nbsp;Базе знаний, урокам и&nbsp;закрытому чату на&nbsp;30&nbsp;дней.</p>
+
+            <ul class="tariff-perks">
+              <li><span class="perk-mark">+</span><span>Интерактивная База знаний и&nbsp;промпты</span></li>
+              <li><span class="perk-mark">+</span><span>2&nbsp;больших видео-разбора и&nbsp;чат</span></li>
+            </ul>
           </div>
 
           <a href="#pay-1m" class="btn-black">
@@ -1337,11 +1572,25 @@
           </a>
         </article>
 
-        <!-- Тариф 2 (Выделенный) -->
+        <!-- Тариф 2: 3 МЕСЯЦА (Выделенный) -->
         <article class="tariff-card tariff-card--featured reveal-clip-bottom" data-scroll-reveal data-stagger="100">
           <div>
-            <span class="card-tag">ВЫГОДНО</span>
-            <h3 class="tariff-name"><span class="tariff-name-inner">3 МЕСЯЦА</span></h3>
+            <div class="tariff-head">
+              <div class="tariff-badges">
+                <span class="card-tag">ВЫГОДНО</span>
+                <span class="discount-tag">−27%</span>
+              </div>
+              <div class="tariff-icon-box" aria-hidden="true">
+                <!-- Геометрическая иконка: 3 ступени роста -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="14" width="5" height="7"></rect>
+                  <rect x="9.5" y="9" width="5" height="12"></rect>
+                  <rect x="16" y="3" width="5" height="18" fill="currentColor"></rect>
+                </svg>
+              </div>
+            </div>
+
+            <h3 class="tariff-name">3 МЕСЯЦА</h3>
 
             <div class="tariff-price-block">
               <div class="price-row">
@@ -1352,6 +1601,11 @@
             </div>
 
             <p class="tariff-desc">Полный доступ на&nbsp;3&nbsp;месяца: пройдёте путь от&nbsp;настройки нейросетей до&nbsp;первых клиентов.</p>
+
+            <ul class="tariff-perks">
+              <li><span class="perk-mark">+</span><span>Всё из&nbsp;тарифа 1&nbsp;месяц × 3</span></li>
+              <li><span class="perk-mark">+</span><span>Время собрать портфолио и&nbsp;выйти на&nbsp;заказы</span></li>
+            </ul>
           </div>
 
           <a href="#pay-3m" class="btn-black">
@@ -1363,11 +1617,28 @@
           </a>
         </article>
 
-        <!-- Тариф 3 -->
-        <article class="tariff-card reveal-clip-bottom" data-scroll-reveal data-stagger="200">
+        <!-- Тариф 3: 6 МЕСЯЦЕВ -->
+        <article class="tariff-card tariff-card--max reveal-clip-bottom" data-scroll-reveal data-stagger="200">
           <div>
-            <span class="card-tag">МАКСИМУМ</span>
-            <h3 class="tariff-name"><span class="tariff-name-inner">6 МЕСЯЦЕВ</span></h3>
+            <div class="tariff-head">
+              <div class="tariff-badges">
+                <span class="card-tag">МАКСИМУМ</span>
+                <span class="discount-tag">−33%</span>
+              </div>
+              <div class="tariff-icon-box" aria-hidden="true">
+                <!-- Геометрическая иконка: Полная матрица / 6 модулей -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7" fill="currentColor"></rect>
+                  <rect x="3" y="14" width="7" height="7" fill="currentColor"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <line x1="10" y1="6.5" x2="14" y2="6.5"></line>
+                  <line x1="10" y1="17.5" x2="14" y2="17.5"></line>
+                </svg>
+              </div>
+            </div>
+
+            <h3 class="tariff-name">6 МЕСЯЦЕВ</h3>
 
             <div class="tariff-price-block">
               <div class="price-row">
@@ -1378,6 +1649,11 @@
             </div>
 
             <p class="tariff-desc">Полгода внутри комьюнити, все обновления нейросетей, разборы и&nbsp;скрипты.</p>
+
+            <ul class="tariff-perks">
+              <li><span class="perk-mark">+</span><span>Максимальная экономия на&nbsp;подписке</span></li>
+              <li><span class="perk-mark">+</span><span>Все новые связки, промпты и&nbsp;скрипты</span></li>
+            </ul>
           </div>
 
           <a href="#pay-6m" class="btn-black">
@@ -1391,20 +1667,25 @@
       </div>
     </section>
 
-    <!-- 03. ПЕРСОНАЛЬНЫЙ ВОРКШОП 1-НА-1 -->
+    <!-- 03. ПЕРСОНАЛЬНЫЙ ВОРКШОП 1 НА 1 (БЕЗ ТИРЕ И БЕЗ ОБРЕЗАНИЯ) -->
     <section id="workshop" aria-labelledby="heading-workshop">
       <div class="section-label" data-scroll-reveal>
         <span class="section-audience">03 / Индивидуальная работа</span>
-        <h2 class="section-title-big" id="heading-workshop">ВОРКШОП 1-НА-1</h2>
+        <h2 class="section-title-big" id="heading-workshop">ВОРКШОП 1&nbsp;НА&nbsp;1</h2>
       </div>
 
       <article class="workshop-box reveal-clip-bottom" data-scroll-reveal>
         <div>
           <span class="workshop-tag">ТОЛЬКО 2 МЕСТА ПО&nbsp;СТАРТОВОЙ ЦЕНЕ</span>
-          <h3 class="workshop-title">
-            <span class="workshop-title-inner">ПЕРСОНАЛЬНЫЙ<br>ВОРКШОП 1-НА-1</span>
-          </h3>
-          <p class="workshop-desc">Не&nbsp;просто консультация, а&nbsp;плотная практическая проработка на&nbsp;вашем конкретном проекте (1,5–2&nbsp;часа): разбор визуала глазами дизайнера + совместная сборка AI-ролика с&nbsp;нуля + запись встречи, база промптов, неделя поддержки и&nbsp;1&nbsp;месяц клуба в&nbsp;подарок.</p>
+          <h3 class="workshop-title">ПЕРСОНАЛЬНЫЙ<br>ВОРКШОП 1&nbsp;НА&nbsp;1</h3>
+          <p class="workshop-desc">Не&nbsp;просто консультация, а&nbsp;плотная практическая проработка на&nbsp;вашем конкретном проекте (1,5–2&nbsp;часа): разбор визуала глазами дизайнера и&nbsp;совместная сборка AI-ролика с&nbsp;нуля.</p>
+
+          <ul class="workshop-list">
+            <li><span class="workshop-dot">▪</span><span>Разбор визуала глазами дизайнера</span></li>
+            <li><span class="workshop-dot">▪</span><span>Сборка AI-ролика с&nbsp;нуля в&nbsp;эфире</span></li>
+            <li><span class="workshop-dot">▪</span><span>Запись встречи и&nbsp;база промптов</span></li>
+            <li><span class="workshop-dot">▪</span><span>Неделя поддержки + 1&nbsp;мес клуба</span></li>
+          </ul>
         </div>
 
         <div class="workshop-cta-col">
@@ -1552,7 +1833,7 @@
           html:
             '<p>Настоящий документ является официальным предложением (публичной офертой) плательщика налога на&nbsp;профессиональный доход (самозанятой) <strong>Тростиной Дарьи Владимировны</strong> (ИНН 525629629960), далее — «Исполнитель», заключить договор на&nbsp;оказание информационно-консультационных услуг.</p>' +
             '<h4>1. Предмет договора</h4>' +
-            '<p>Исполнитель предоставляет Заказчику доступ к&nbsp;материалам, урокам, интерактивной Базе знаний и&nbsp;закрытому чату AI-клуба «НЕЙРОТРУ» на&nbsp;оплаченный период (1, 3&nbsp;или&nbsp;6&nbsp;месяцев) либо проводит индивидуальный онлайн-воркшоп 1-на-1.</p>' +
+            '<p>Исполнитель предоставляет Заказчику доступ к&nbsp;материалам, урокам, интерактивной Базе знаний и&nbsp;закрытому чату AI-клуба «НЕЙРОТРУ» на&nbsp;оплаченный период (1, 3&nbsp;или&nbsp;6&nbsp;месяцев) либо проводит индивидуальный онлайн-воркшоп 1&nbsp;на&nbsp;1.</p>' +
             '<h4>2. Порядок оплаты и&nbsp;предоставления доступа</h4>' +
             '<p>Оплата производится онлайн банковской картой РФ или&nbsp;через&nbsp;СБП в&nbsp;размере 100% предоплаты. Доступ к&nbsp;клубу предоставляется сразу после подтверждения оплаты. Официальный чек направляется на&nbsp;электронную почту Заказчика.</p>' +
             '<h4>3. Условия возврата</h4>' +
@@ -1607,7 +1888,7 @@
         if (e.key === 'Escape' && modal.classList.contains('is-open')) closeLegalModal();
       });
 
-      // ================= АНИМАЦИИ ПОЯВЛЕНИЯ (как на главной) =================
+      // ================= АНИМАЦИИ ПОЯВЛЕНИЯ =================
       var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (prefersReduced) return;
 
@@ -1641,3 +1922,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("club-v3.html", "w", encoding="utf-8") as f:
+    f.write(club_v3_html)
+
+print("Created club-v3.html successfully")
