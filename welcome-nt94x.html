@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Добро пожаловать в НЕЙРОТРУ — troowayy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-paper: #F7F9FA;
+      --bg-white: #FFFFFF;
+      --bg-pale: #EEF2F4;
+      --bg-black: #0D0D0F;
+      --ink-dark: #0D0D0F;
+      --ink-graphite: #4A4F55;
+      --ink-muted: #767D82;
+      --ink-white: #FFFFFF;
+      --accent-teal: #007B8A;
+      --line-paper: #D8DCE0;
+      --font-display: 'Archivo Narrow', 'Arial Narrow', Arial, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px;
+    }
+
+    html {
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ================= ВЕРХНЯЯ ПАНЕЛЬ ================= */
+    .top-bar {
+      width: 100%;
+      background-color: var(--bg-paper);
+      border-bottom: 1px solid var(--line-paper);
+    }
+
+    .top-bar-inner {
+      min-height: 58px;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-handle {
+      font-size: 13px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink-dark);
+      text-transform: uppercase;
+    }
+
+    .brand-handle span {
+      color: var(--ink-graphite);
+      font-weight: 500;
+      text-transform: none;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--line-paper);
+      color: var(--ink-dark);
+      padding: 7px 12px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-teal);
+      flex-shrink: 0;
+      animation: statusPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    /* ================= ОСНОВНОЙ КОНТЕНТ ================= */
+    .main-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 40px 0 48px;
+    }
+
+    .welcome-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--line-paper);
+      border-top: 2px solid var(--ink-dark);
+      padding: 36px 32px;
+    }
+
+    .section-marker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-graphite);
+      margin-bottom: 18px;
+    }
+
+    .marker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-teal);
+      flex-shrink: 0;
+    }
+
+    .welcome-title {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 7vw, 64px);
+      line-height: 0.96;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+    }
+
+    .welcome-subtitle {
+      margin-top: 16px;
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 500;
+      color: var(--ink-graphite);
+    }
+
+    /* ================= ШАГИ 01 / 02 ================= */
+    .steps-block {
+      margin-top: 28px;
+      border-top: 1px solid var(--line-paper);
+    }
+
+    .steps-label {
+      padding: 16px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-graphite);
+    }
+
+    .steps-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line-paper);
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line-paper);
+      align-items: start;
+    }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--accent-teal);
+      padding-top: 1px;
+    }
+
+    .step-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-dark);
+    }
+
+    /* ================= ГЛАВНАЯ КНОПКА ================= */
+    .cta-wrap {
+      margin-top: 28px;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 20px;
+      background-color: var(--accent-teal);
+      color: var(--ink-white);
+      border: 1px solid var(--accent-teal);
+      font-size: 15px;
+      line-height: 1.25;
+      font-weight: 600;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 100ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--bg-black);
+      border-color: var(--bg-black);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-arrow {
+      flex-shrink: 0;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    /* ================= БЛОК ПОДДЕРЖКИ ================= */
+    .support-box {
+      margin-top: 16px;
+      background-color: var(--bg-pale);
+      border: 1px solid var(--line-paper);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .support-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-graphite);
+      max-width: 440px;
+    }
+
+    .support-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--line-paper);
+      font-size: 13px;
+      line-height: 16px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      white-space: nowrap;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .support-link:hover {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+      border-color: var(--bg-black);
+    }
+
+    /* ================= АДАПТИВНОСТЬ (MOBILE-FIRST) ================= */
+    @media (max-width: 600px) {
+      .top-bar-inner {
+        min-height: 52px;
+        padding: 10px 0;
+      }
+
+      .brand-handle {
+        font-size: 12px;
+      }
+
+      .status-badge {
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+
+      .main-wrap {
+        align-items: flex-start;
+        padding: 24px 0 36px;
+      }
+
+      .welcome-card {
+        padding: 24px 18px;
+      }
+
+      .welcome-title {
+        font-size: 42px;
+        line-height: 0.96;
+      }
+
+      .welcome-subtitle {
+        font-size: 15px;
+      }
+
+      .step-row {
+        grid-template-columns: 36px 1fr;
+        gap: 10px;
+        padding: 15px 0;
+      }
+
+      .step-num {
+        font-size: 22px;
+      }
+
+      .btn-primary {
+        min-height: 52px;
+        padding: 14px 16px;
+        font-size: 14px;
+      }
+
+      .support-box {
+        padding: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .support-link {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="brand-handle">НЕЙРОТРУ <span>/ troowayy</span></div>
+      <div class="status-badge" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Оплата прошла успешно</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ГЛАВНЫЙ БЛОК -->
+  <main class="main-wrap">
+    <div class="container">
+      <section class="welcome-card" aria-labelledby="welcome-heading">
+        <div class="section-marker">
+          <span class="marker-dot" aria-hidden="true"></span>
+          <span>Подтверждение доступа</span>
+        </div>
+
+        <h1 class="welcome-title" id="welcome-heading">ДОБРО ПОЖАЛОВАТЬ В&nbsp;НЕЙРОТРУ</h1>
+        <p class="welcome-subtitle">Остался последний шаг — он&nbsp;займёт 15&nbsp;секунд.</p>
+
+        <div class="steps-block">
+          <div class="steps-label">
+            <span class="marker-dot" aria-hidden="true"></span>
+            <span>Как получить доступ</span>
+          </div>
+
+          <div class="steps-list">
+            <div class="step-row">
+              <span class="step-num">01</span>
+              <p class="step-text">Перейди по&nbsp;кнопке ниже и&nbsp;укажи свой <strong>@ник в&nbsp;Telegram</strong>, почту оплаты и&nbsp;выбранный тариф.</p>
+            </div>
+            <div class="step-row">
+              <span class="step-num">02</span>
+              <p class="step-text">Сразу после нажатия «Отправить» на&nbsp;экране появятся ссылки для&nbsp;входа в&nbsp;закрытый Telegram-клуб и&nbsp;Интерактивную Базу знаний.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-wrap">
+          <a href="https://forms.gle/WMqy5kX6xu1fHHN16" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <span>Заполнить форму и&nbsp;получить доступ</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- БЛОК ПОДДЕРЖКИ -->
+      <aside class="support-box" aria-label="Поддержка">
+        <p class="support-text">Если форма не&nbsp;открывается или&nbsp;возник любой вопрос по&nbsp;доступу — напиши мне лично в&nbsp;Telegram:</p>
+        <a href="https://t.me/trooway" target="_blank" rel="noopener noreferrer" class="support-link">
+          <span>@trooway</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
+    </div>
+  </main>
+
+</body>
+</html>
