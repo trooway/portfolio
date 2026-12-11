@@ -79,7 +79,7 @@
     }
 
     /* Защита всех grid-детей от вылезания за границы экрана */
-    section, article, aside, .hero > div, .workshop-box > div, .tariff-card > div, .inside-card {
+    section, article, aside, .hero > div, .workshop-box > div, .tariff-card > div, .inside-card, .roadmap-card {
       min-width: 0;
     }
 
@@ -519,6 +519,83 @@
       line-height: 20px;
       color: var(--ink-graphite);
       max-width: 460px;
+    }
+
+    /* ================= ROADMAP (ПУТЬ НА 3–6 МЕСЯЦЕВ) ================= */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line-paper);
+      border-left: 1px solid var(--line-paper);
+      background-color: var(--bg-white);
+    }
+
+    .roadmap-card {
+      padding: 28px 24px;
+      border-right: 1px solid var(--line-paper);
+      border-bottom: 1px solid var(--line-paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 14px;
+      transition: background-color 200ms ease;
+    }
+
+    .roadmap-card:nth-child(2) {
+      background-color: var(--bg-pale);
+    }
+
+    .roadmap-card:hover {
+      background-color: var(--bg-paper);
+    }
+
+    .roadmap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-paper);
+    }
+
+    .roadmap-stage {
+      display: inline-block;
+      padding: 4px 8px;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+    }
+
+    .roadmap-card:nth-child(2) .roadmap-stage {
+      background-color: var(--accent-teal);
+    }
+
+    .roadmap-num {
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--accent-teal);
+    }
+
+    .roadmap-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.02;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+    }
+
+    .roadmap-desc {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-graphite);
     }
 
     /* ================= TARIFFS (С ГЕОМЕТРИЧЕСКИМИ ИКОНКАМИ) ================= */
@@ -1196,6 +1273,10 @@
         gap: 20px;
       }
 
+      .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+
       .tariffs-grid {
         grid-template-columns: 1fr;
       }
@@ -1280,7 +1361,7 @@
       }
 
       .section-title-big {
-        font-size: 38px;
+        font-size: 36px;
       }
 
       /* ЧТО ВНУТРИ КЛУБА — СТРОГО 2 КОЛОНКИ, ОПИСАНИЯ НА ОДНОЙ ЛИНИИ */
@@ -1295,14 +1376,14 @@
       }
 
       .inside-top {
-        min-height: 52px;
+        min-height: 64px;
         padding-bottom: 10px;
         margin-bottom: 10px;
         gap: 6px;
       }
 
       .inside-title {
-        font-size: 14px;
+        font-size: 13.5px;
         line-height: 16px;
       }
 
@@ -1313,6 +1394,16 @@
       .inside-desc {
         font-size: 12px;
         line-height: 16px;
+      }
+
+      /* ПУТЬ 3–6 МЕСЯЦЕВ — В СТОЛБИК НА МОБИЛЬНОМ */
+      .roadmap-card {
+        padding: 20px 16px;
+        gap: 12px;
+      }
+
+      .roadmap-title {
+        font-size: 25px;
       }
 
       /* ТАРИФЫ — 1 КОЛОНКА НА МОБИЛЬНОМ */
@@ -1371,9 +1462,9 @@
   <nav class="sticky-nav" id="sticky-nav" aria-label="Навигация по странице">
     <div class="container sticky-nav-inner">
       <a href="#about" class="sticky-link" data-nav="about">Внутри</a>
+      <a href="#roadmap" class="sticky-link" data-nav="roadmap">Путь</a>
       <a href="#tariffs" class="sticky-link" data-nav="tariffs">Тарифы</a>
       <a href="#workshop" class="sticky-link" data-nav="workshop">Воркшоп</a>
-      <a href="#payment-info" class="sticky-link" data-nav="payment-info">Оплата</a>
     </div>
   </nav>
 
@@ -1439,7 +1530,7 @@
             </svg>
           </a>
           <a href="#tariffs" class="hero-menu-row" data-load-reveal="440">
-            <span>Тарифы клуба (от&nbsp;1&nbsp;990&nbsp;₽)</span>
+            <span>Тарифы клуба (от&nbsp;2&nbsp;990&nbsp;₽)</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <polyline points="14 6 20 12 14 18"></polyline>
@@ -1495,7 +1586,7 @@
             <h3 class="inside-title">Большие<br>разборы</h3>
             <span class="inside-num">02</span>
           </div>
-          <p class="inside-desc">Подробные видео-уроки раз в&nbsp;2&nbsp;недели: инструменты, практика, дизайн-фишки и&nbsp;поиск клиентов.</p>
+          <p class="inside-desc">Подробные видео-уроки раз в&nbsp;2&nbsp;недели: не&nbsp;только нейросети и&nbsp;дизайн, но&nbsp;и&nbsp;упаковка блога, выбор прибыльных ниш и&nbsp;поиск заказчиков.</p>
         </article>
 
         <article class="inside-card reveal-fade" data-scroll-reveal data-stagger="140">
@@ -1508,18 +1599,55 @@
 
         <article class="inside-card reveal-fade" data-scroll-reveal data-stagger="210">
           <div class="inside-top">
-            <h3 class="inside-title">Камерный чат<br>и&nbsp;разборы</h3>
+            <h3 class="inside-title">Камерный чат и&nbsp;ведение до&nbsp;результата</h3>
             <span class="inside-num">04</span>
           </div>
-          <p class="inside-desc">Поддержка комьюнити и&nbsp;еженедельные разборы ваших работ лично от&nbsp;меня.</p>
+          <p class="inside-desc">Поддержка комьюнити, еженедельные разборы ваших работ и&nbsp;пошаговый рост от&nbsp;первых роликов до&nbsp;стабильных заказов.</p>
         </article>
       </div>
     </section>
 
-    <!-- 02. ТАРИФЫ КЛУБА (1 КОЛОНКА НА МОБИЛЬНОМ, 3 НА ДЕСКТОПЕ + ИКОНКИ) -->
+    <!-- 02. ПОЧЕМУ ЭТО ПУТЬ НА 3–6 МЕСЯЦЕВ, А НЕ РАЗОВЫЙ КУРС -->
+    <section id="roadmap" aria-labelledby="heading-roadmap">
+      <div class="section-label" data-scroll-reveal>
+        <span class="section-audience">02 / Траектория роста</span>
+        <h2 class="section-title-big" id="heading-roadmap">ПОЧЕМУ ЭТО ПУТЬ НА&nbsp;3–6&nbsp;МЕСЯЦЕВ,<br>А&nbsp;НЕ&nbsp;РАЗОВЫЙ КУРС</h2>
+      </div>
+
+      <div class="roadmap-grid">
+        <article class="roadmap-card reveal-fade" data-scroll-reveal data-stagger="0">
+          <div class="roadmap-head">
+            <span class="roadmap-stage">ЭТАП 01</span>
+            <span class="roadmap-num">01</span>
+          </div>
+          <h3 class="roadmap-title">МЕСЯЦ 1: БАЗА И&nbsp;ПЕРВЫЕ РОЛИКИ</h3>
+          <p class="roadmap-desc">Осваиваете бюджетные связки нейросетей без&nbsp;дорогих подписок, собираете первые качественные видео (реализм, 3D, аниме) и&nbsp;формируете стартовое портфолио.</p>
+        </article>
+
+        <article class="roadmap-card reveal-fade" data-scroll-reveal data-stagger="100">
+          <div class="roadmap-head">
+            <span class="roadmap-stage">ЭТАП 02</span>
+            <span class="roadmap-num">02</span>
+          </div>
+          <h3 class="roadmap-title">МЕСЯЦЫ 2–3: НИШИ, БЛОГ И&nbsp;ПЕРВЫЕ КЛИЕНТЫ</h3>
+          <p class="roadmap-desc">Выбираем прибыльные ниши для&nbsp;работы с&nbsp;бизнесом, упаковываем ваш блог как AI-креатора, тестируем форматы для&nbsp;охватов и&nbsp;выходим на&nbsp;первых платящих заказчиков.</p>
+        </article>
+
+        <article class="roadmap-card reveal-fade" data-scroll-reveal data-stagger="200">
+          <div class="roadmap-head">
+            <span class="roadmap-stage">ЭТАП 03</span>
+            <span class="roadmap-num">03</span>
+          </div>
+          <h3 class="roadmap-title">МЕСЯЦЫ 4–6: ЛИЧНЫЙ БРЕНД И&nbsp;СИСТЕМА</h3>
+          <p class="roadmap-desc">Выстраиваете узнаваемый визуальный стиль и&nbsp;сильный личный бренд, масштабируете блог, поднимаете чек на&nbsp;услуги и&nbsp;работаете в&nbsp;сильном окружении без&nbsp;выгорания.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03. ТАРИФЫ КЛУБА (1 КОЛОНКА НА МОБИЛЬНОМ, 3 НА ДЕСКТОПЕ + ИКОНКИ) -->
     <section id="tariffs" aria-labelledby="heading-tariffs">
       <div class="section-label" data-scroll-reveal>
-        <span class="section-audience section-audience--accent">02 / Доступ в&nbsp;клуб «НЕЙРОТРУ»</span>
+        <span class="section-audience section-audience--accent">03 / Доступ в&nbsp;клуб «НЕЙРОТРУ»</span>
         <h2 class="section-title-big" id="heading-tariffs">ТАРИФЫ КЛУБА</h2>
       </div>
 
@@ -1555,7 +1683,7 @@
               <p class="price-sub">Доступ на&nbsp;30&nbsp;дней</p>
             </div>
 
-            <p class="tariff-desc">Полный доступ к&nbsp;Базе знаний, урокам и&nbsp;закрытому чату на&nbsp;30&nbsp;дней.</p>
+            <p class="tariff-desc">Освоить бюджетные нейросети, собрать первые ролики в&nbsp;портфолио и&nbsp;познакомиться с&nbsp;форматом клуба.</p>
 
             <ul class="tariff-perks">
               <li><span class="perk-mark">+</span><span>Интерактивная База знаний и&nbsp;промпты</span></li>
@@ -1600,7 +1728,7 @@
               <p class="price-sub">~2&nbsp;663&nbsp;₽ / мес</p>
             </div>
 
-            <p class="tariff-desc">Полный доступ на&nbsp;3&nbsp;месяца: пройдёте путь от&nbsp;настройки нейросетей до&nbsp;первых клиентов.</p>
+            <p class="tariff-desc">Пройти путь от&nbsp;первых генераций до&nbsp;упаковки блога, выбора ниши и&nbsp;выхода на&nbsp;первых реальных клиентов.</p>
 
             <ul class="tariff-perks">
               <li><span class="perk-mark">+</span><span>Всё из&nbsp;тарифа 1&nbsp;месяц × 3</span></li>
@@ -1648,7 +1776,7 @@
               <p class="price-sub">~2&nbsp;331&nbsp;₽ / мес</p>
             </div>
 
-            <p class="tariff-desc">Полгода внутри комьюнити, все обновления нейросетей, разборы и&nbsp;скрипты.</p>
+            <p class="tariff-desc">Полноценное развитие личного бренда AI-креатора, рост блога, регулярные заказы и&nbsp;плотная поддержка комьюнити полгода.</p>
 
             <ul class="tariff-perks">
               <li><span class="perk-mark">+</span><span>Максимальная экономия на&nbsp;подписке</span></li>
@@ -1667,10 +1795,10 @@
       </div>
     </section>
 
-    <!-- 03. ПЕРСОНАЛЬНЫЙ ВОРКШОП 1 НА 1 (БЕЗ ТИРЕ И БЕЗ ОБРЕЗАНИЯ) -->
+    <!-- 04. ПЕРСОНАЛЬНЫЙ ВОРКШОП 1 НА 1 (БЕЗ ТИРЕ И БЕЗ ОБРЕЗАНИЯ) -->
     <section id="workshop" aria-labelledby="heading-workshop">
       <div class="section-label" data-scroll-reveal>
-        <span class="section-audience">03 / Индивидуальная работа</span>
+        <span class="section-audience">04 / Индивидуальная работа</span>
         <h2 class="section-title-big" id="heading-workshop">ВОРКШОП 1&nbsp;НА&nbsp;1</h2>
       </div>
 
@@ -1712,10 +1840,10 @@
       </article>
     </section>
 
-    <!-- 04. КАК ПРОХОДИТ ОПЛАТА И ДОСТУП (ЮKASSA) -->
+    <!-- 05. КАК ПРОХОДИТ ОПЛАТА И ДОСТУП (ЮKASSA) -->
     <section id="payment-info" aria-labelledby="heading-payment">
       <div class="section-label" data-scroll-reveal>
-        <span class="section-audience">04 / Безопасная оплата</span>
+        <span class="section-audience">05 / Безопасная оплата</span>
         <h2 class="section-title-big" id="heading-payment">КАК ПРОХОДИТ ОПЛАТА</h2>
       </div>
 
@@ -1790,7 +1918,7 @@
       var progressBar = document.getElementById('scroll-progress');
       var stickyNav = document.getElementById('sticky-nav');
       var navLinks = document.querySelectorAll('.sticky-link');
-      var sectionIds = ['about', 'tariffs', 'workshop', 'payment-info'];
+      var sectionIds = ['about', 'roadmap', 'tariffs', 'workshop'];
       var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
 
       function onScroll() {
