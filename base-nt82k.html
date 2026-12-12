@@ -647,33 +647,43 @@
     }
 
     /* ================= ВКЛАДКА 2: СЕРВИСЫ И ССЫЛКИ ================= */
+    .subblock {
+      margin-bottom: 36px;
+    }
+
+    .subblock:last-child {
+      margin-bottom: 0;
+    }
+
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
 
     .service-card {
       background-color: var(--bg-white);
       border: 1px solid var(--line-paper);
-      padding: 20px;
+      padding: 22px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .service-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
+    .service-card--featured {
+      border-top: 2px solid var(--accent-teal);
+      background-color: var(--bg-white);
+    }
+
+    .service-badge-wrap {
+      margin-bottom: 10px;
     }
 
     .service-name {
       font-family: var(--font-display);
       font-size: 26px;
-      line-height: 1;
+      line-height: 1.05;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: -0.02em;
@@ -682,8 +692,54 @@
 
     .service-desc {
       margin-top: 10px;
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.55;
+      color: var(--ink-graphite);
+    }
+
+    /* Компактная сетка рабочих нейросетей (4 карточки) */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line-paper);
+      border-left: 1px solid var(--line-paper);
+      background-color: var(--bg-white);
+    }
+
+    .tool-card {
+      padding: 18px 16px;
+      border-right: 1px solid var(--line-paper);
+      border-bottom: 1px solid var(--line-paper);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tool-card:nth-child(even) {
+      background-color: var(--bg-pale);
+    }
+
+    .tool-num {
+      font-family: var(--font-display);
+      font-size: 14px;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--accent-teal);
+    }
+
+    .tool-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.05;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+    }
+
+    .tool-desc {
+      font-size: 13px;
+      line-height: 1.45;
       color: var(--ink-graphite);
     }
 
@@ -733,6 +789,10 @@
         grid-template-columns: 1fr;
       }
 
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
       .tabs-bar {
         grid-template-columns: 1fr;
       }
@@ -778,6 +838,10 @@
       .service-card,
       .prompt-card {
         padding: 18px 16px;
+      }
+
+      .tools-grid {
+        grid-template-columns: 1fr;
       }
 
       .copy-btn {
@@ -856,7 +920,7 @@
         </div>
 
         <div class="start-callout">
-          Все видео-уроки и&nbsp;PDF-гайды лежат внутри <strong>закрытого Telegram-клуба</strong>. Этот портал создан как удобный арсенал, чтобы копировать рабочие промпты, ссылки на&nbsp;нейросети и&nbsp;скрипты в&nbsp;1&nbsp;клик.
+          Все видео-уроки и&nbsp;PDF-гайды находятся под&nbsp;защитой внутри <strong>закрытого Telegram-клуба</strong>, а&nbsp;этот Портал — рабочий арсенал, где можно в&nbsp;1&nbsp;клик копировать промпты, открывать проверенные сервисы и&nbsp;брать скрипты для&nbsp;клиентов.
         </div>
 
         <div class="tracks-grid">
@@ -873,7 +937,7 @@
               <span class="track-num">02 /</span>
               <span class="track-title">Настраиваю инструменты</span>
             </div>
-            <p class="track-desc">Переходи во&nbsp;вкладку&nbsp;2 — там собраны бюджетные нейросети, боты и&nbsp;сервисы.</p>
+            <p class="track-desc">Переходи во&nbsp;вкладку&nbsp;2 — там собраны проверенные ссылки и&nbsp;нейросети из&nbsp;Урока&nbsp;01.</p>
           </button>
 
           <button type="button" class="track-card" data-jump-tab="clients">
@@ -881,7 +945,7 @@
               <span class="track-num">03 /</span>
               <span class="track-title">Хочу клиентов</span>
             </div>
-            <p class="track-desc">Изучай скрипты во&nbsp;вкладке&nbsp;3 и&nbsp;приноси работы в&nbsp;чат клуба на&nbsp;разбор.</p>
+            <p class="track-desc">Бери готовые скрипты во&nbsp;вкладке&nbsp;3 и&nbsp;приноси работы в&nbsp;чат клуба на&nbsp;разбор.</p>
           </button>
         </div>
       </section>
@@ -947,61 +1011,108 @@
         </div>
 
         <!-- ===============================================================
-             ВКЛАДКА 2: СЕРВИСЫ И ССЫЛКИ
+             ВКЛАДКА 2: СЕРВИСЫ И ССЫЛКИ (УРОК 01)
              Как добавить новый сервис: скопируй любой блок <article class="service-card">
              =============================================================== -->
         <div class="tab-panel" data-panel="services" role="tabpanel">
-          <div class="services-grid">
 
-            <!-- СЕРВИС 1 -->
-            <article class="service-card">
-              <div>
-                <div class="service-head">
-                  <h3 class="service-name">Kling / Hailuo AI</h3>
-                  <span class="badge badge--free">БЕСПЛАТНО</span>
+          <!-- ПОДБЛОК 1: ПОДКЛЮЧЕНИЕ ПОДПИСОК (УРОК 01) -->
+          <div class="subblock">
+            <div class="section-marker">
+              <span class="dot-teal" aria-hidden="true"></span>
+              <h3 class="section-marker-text">ПОДКЛЮЧЕНИЕ ПОДПИСОК (УРОК 01)</h3>
+            </div>
+
+            <div class="services-grid">
+
+              <!-- КАРТОЧКА 1 (РЕКОМЕНДУЮ) -->
+              <article class="service-card service-card--featured">
+                <div>
+                  <div class="service-badge-wrap">
+                    <span class="badge badge--new">РЕКОМЕНДУЮ / ПРОЩЕ ВСЕГО</span>
+                  </div>
+                  <h4 class="service-name">VEO3 SHOP — Google AI Pro на&nbsp;3&nbsp;месяца (~1&nbsp;290&nbsp;₽ / ~430&nbsp;₽ в&nbsp;мес)</h4>
+                  <p class="service-desc">Готовый аккаунт Google с&nbsp;доступом к&nbsp;Google Flow (Veo&nbsp;3.1 / Omni&nbsp;1.2), Vids (500&nbsp;сек), Gemini и&nbsp;Nano Banana&nbsp;2&nbsp;Pro. Выдаётся сразу с&nbsp;инструкцией и&nbsp;поддержкой. В&nbsp;меню бота: Каталог → Google AI → 3&nbsp;месяца.</p>
                 </div>
-                <p class="service-desc">Генерация плавных AI-видео из&nbsp;фотографий и&nbsp;оживление кадров. Есть ежедневные бесплатные кредиты.</p>
-              </div>
-              <!-- ЗАМЕНИ #service-1 НА РЕАЛЬНУЮ ССЫЛКУ -->
-              <a href="#service-1" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
-                <span>Перейти</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </article>
+                <a href="https://t.me/Veo3_shop_bot?start=ref_5453801045" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-full">
+                  <span>Перейти в&nbsp;бота</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
 
-            <!-- СЕРВИС 2 -->
-            <article class="service-card">
-              <div>
-                <div class="service-head">
-                  <h3 class="service-name">Агрегатор нейросетей</h3>
-                  <span class="badge badge--budget">БЮДЖЕТНО</span>
+              <!-- КАРТОЧКА 2 -->
+              <article class="service-card">
+                <div>
+                  <h4 class="service-name">Playerok — Google AI Pro на&nbsp;свой Gmail (1&nbsp;месяц)</h4>
+                  <p class="service-desc">Подключение подписки (Veo&nbsp;3.1, Vids 500&nbsp;сек) на&nbsp;твой личный аккаунт Google. Перед входом в&nbsp;Google Flow нужно подать заявку на&nbsp;смену региона аккаунта на&nbsp;США (United States / New York, отметить пункты I&nbsp;live here, I&nbsp;moved here in&nbsp;the past year, I&nbsp;travel often).</p>
                 </div>
-                <p class="service-desc">Доступ к&nbsp;топовым моделям для&nbsp;картинок и&nbsp;видео с&nbsp;оплатой картой РФ без&nbsp;переплат за&nbsp;зарубежные подписки.</p>
-              </div>
-              <!-- ЗАМЕНИ #service-2 НА РЕАЛЬНУЮ ССЫЛКУ -->
-              <a href="#service-2" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
-                <span>Перейти</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </article>
+                <a href="https://playerok.com/products/645de6890370-google-ai-pro-1-mes-na-vash-gmail-semya-5-tb-veo-31" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                  <span>Открыть на&nbsp;Playerok</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
 
-            <!-- СЕРВИС 3 -->
-            <article class="service-card">
-              <div>
-                <div class="service-head">
-                  <h3 class="service-name">Upscale &amp; Монтаж</h3>
-                  <span class="badge badge--free">БЕСПЛАТНО</span>
+              <!-- КАРТОЧКА 3 -->
+              <article class="service-card">
+                <div>
+                  <h4 class="service-name">Playerok — Google AI / Gemini Pro на&nbsp;свой Gmail (3&nbsp;месяца)</h4>
+                  <p class="service-desc">Альтернативный бюджетный вариант подключения на&nbsp;свой аккаунт на&nbsp;3&nbsp;месяца (перед покупкой всегда проверяй актуальные отзывы и&nbsp;описание тарифа Google AI Pro).</p>
                 </div>
-                <p class="service-desc">Улучшение чёткости лица и&nbsp;быстрая сборка финального ролика со&nbsp;звуком и&nbsp;субтитрами.</p>
-              </div>
-              <!-- ЗАМЕНИ #service-3 НА РЕАЛЬНУЮ ССЫЛКУ -->
-              <a href="#service-3" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
-                <span>Перейти</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </article>
+                <a href="https://playerok.com/products/efbd9985ba75-gemini-pro-na-3-mesyaca-na-vash-akkaunt" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                  <span>Открыть на&nbsp;Playerok</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
 
+              <!-- КАРТОЧКА 4 -->
+              <article class="service-card">
+                <div>
+                  <h4 class="service-name">Playerok — ChatGPT Go (1&nbsp;месяц, автовыдача)</h4>
+                  <p class="service-desc">Для&nbsp;старта хватит бесплатного ChatGPT, но&nbsp;для&nbsp;плотной работы и&nbsp;генерации кадров в&nbsp;GPT Image без&nbsp;урезанных лимитов удобно взять недорогой доступ на&nbsp;месяц.</p>
+                </div>
+                <a href="https://playerok.com/products/ca1df165344b-cgpt-go-avtovydacha-24-7-na-1-mesyac" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                  <span>Открыть на&nbsp;Playerok</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
+
+            </div>
           </div>
+
+          <!-- ПОДБЛОК 2: РАБОЧИЕ НЕЙРОСЕТИ -->
+          <div class="subblock">
+            <div class="section-marker">
+              <span class="dot-teal" aria-hidden="true"></span>
+              <h3 class="section-marker-text">РАБОЧИЕ НЕЙРОСЕТИ</h3>
+            </div>
+
+            <div class="tools-grid">
+              <article class="tool-card">
+                <span class="tool-num">01</span>
+                <h4 class="tool-name">Google Flow (Veo&nbsp;3.1 + Nano Banana)</h4>
+                <p class="tool-desc">Генерация видео и&nbsp;кадров</p>
+              </article>
+
+              <article class="tool-card">
+                <span class="tool-num">02</span>
+                <h4 class="tool-name">Google Vids</h4>
+                <p class="tool-desc">Генерация видео (500&nbsp;сек в&nbsp;тарифе Pro)</p>
+              </article>
+
+              <article class="tool-card">
+                <span class="tool-num">03</span>
+                <h4 class="tool-name">Gemini</h4>
+                <p class="tool-desc">Работа с&nbsp;текстами, фото и&nbsp;видео</p>
+              </article>
+
+              <article class="tool-card">
+                <span class="tool-num">04</span>
+                <h4 class="tool-name">ChatGPT (GPT Image)</h4>
+                <p class="tool-desc">Промпты, сценарии и&nbsp;исходные кадры (отлично держит свет и&nbsp;сложный стиль)</p>
+              </article>
+            </div>
+          </div>
+
         </div>
 
         <!-- ===============================================================
