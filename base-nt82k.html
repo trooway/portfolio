@@ -324,10 +324,25 @@
       color: var(--ink-dark);
     }
 
-    /* ================= БЛОК «С ЧЕГО НАЧАТЬ» (3 ТРЕКА) ================= */
+    /* ================= БЛОК «С ЧЕГО НАЧАТЬ» ================= */
     .start-section {
       padding-bottom: 32px;
       border-bottom: 1px solid var(--line-paper);
+    }
+
+    .start-callout {
+      background-color: var(--bg-pale);
+      border: 1px solid var(--line-paper);
+      border-left: 3px solid var(--accent-teal);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-dark);
+    }
+
+    .start-callout strong {
+      font-weight: 700;
     }
 
     .tracks-grid {
@@ -465,14 +480,7 @@
       color: var(--ink-white);
     }
 
-    /* ================= ВКЛАДКА 1: УРОКИ И РАЗБОРЫ ================= */
-    .lessons-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      align-items: stretch;
-    }
-
+    /* ================= КАРТОЧКИ ЗАГЛУШЕК / ЧЕК-ЛИСТОВ ================= */
     .lesson-card {
       background-color: var(--bg-white);
       border: 1px solid var(--line-paper);
@@ -481,10 +489,6 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 24px;
-    }
-
-    .lesson-card--active {
-      border-top: 2px solid var(--accent-teal);
     }
 
     .lesson-card--soon {
@@ -564,56 +568,7 @@
       border-color: var(--bg-black);
     }
 
-    /* ================= ВКЛАДКА 2: СЕРВИСЫ И ПРОМПТЫ ================= */
-    .subblock {
-      margin-bottom: 36px;
-    }
-
-    .subblock:last-child {
-      margin-bottom: 0;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .service-card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--line-paper);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .service-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .service-name {
-      font-family: var(--font-display);
-      font-size: 26px;
-      line-height: 1;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-      color: var(--ink-dark);
-    }
-
-    .service-desc {
-      margin-top: 10px;
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--ink-graphite);
-    }
-
-    /* Карточки промптов и скриптов */
+    /* ================= ВКЛАДКА 1: ПРОМПТЫ ================= */
     .prompts-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -691,6 +646,47 @@
       border-color: var(--accent-teal);
     }
 
+    /* ================= ВКЛАДКА 2: СЕРВИСЫ И ССЫЛКИ ================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .service-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--line-paper);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .service-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 1;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+    }
+
+    .service-desc {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-graphite);
+    }
+
     /* ================= ВКЛАДКА 3: КЛИЕНТЫ И СКРИПТЫ ================= */
     .clients-grid {
       display: grid;
@@ -731,7 +727,6 @@
     /* ================= АДАПТИВНОСТЬ (MOBILE-FIRST) ================= */
     @media (max-width: 900px) {
       .tracks-grid,
-      .lessons-grid,
       .services-grid,
       .prompts-grid,
       .clients-grid {
@@ -844,7 +839,6 @@
     <header class="top-bar">
       <div class="container top-bar-inner">
         <div class="brand-title">НЕЙРОТРУ <span>/ БАЗА ЗНАНИЙ</span></div>
-        <!-- ЗАМЕНИ #tg-chat НА ССЫЛКУ В ЗАКРЫТЫЙ ЧАТ КЛУБА -->
         <a href="https://t.me/+AXWbVWxmHQoyYWJi" target="_blank" rel="noopener noreferrer" class="chat-btn">
           <span>Чат клуба</span>
           <span class="chat-arrow" aria-hidden="true">→</span>
@@ -861,21 +855,25 @@
           <h2 class="section-marker-text" id="heading-start">С чего начать</h2>
         </div>
 
-        <div class="tracks-grid">
-          <button type="button" class="track-card" data-jump-tab="lessons">
-            <div class="track-head">
-              <span class="track-num">01 /</span>
-              <span class="track-title">Я&nbsp;новичок</span>
-            </div>
-            <p class="track-desc">Смотри Урок&nbsp;1 и&nbsp;настрой бюджетные нейросети.</p>
-          </button>
+        <div class="start-callout">
+          Все видео-уроки и&nbsp;PDF-гайды лежат внутри <strong>закрытого Telegram-клуба</strong>. Этот портал создан как удобный арсенал, чтобы копировать рабочие промпты, ссылки на&nbsp;нейросети и&nbsp;скрипты в&nbsp;1&nbsp;клик.
+        </div>
 
+        <div class="tracks-grid">
           <button type="button" class="track-card" data-jump-tab="prompts">
             <div class="track-head">
-              <span class="track-num">02 /</span>
-              <span class="track-title">Уже пробую, но&nbsp;не&nbsp;нравится результат</span>
+              <span class="track-num">01 /</span>
+              <span class="track-title">Нужен результат в&nbsp;генерации</span>
             </div>
-            <p class="track-desc">Забирай промпты во&nbsp;вкладке&nbsp;2 и&nbsp;жди Урок&nbsp;2.</p>
+            <p class="track-desc">Забирай готовые промпты во&nbsp;вкладке&nbsp;1 и&nbsp;копируй в&nbsp;1&nbsp;клик.</p>
+          </button>
+
+          <button type="button" class="track-card" data-jump-tab="services">
+            <div class="track-head">
+              <span class="track-num">02 /</span>
+              <span class="track-title">Настраиваю инструменты</span>
+            </div>
+            <p class="track-desc">Переходи во&nbsp;вкладку&nbsp;2 — там собраны бюджетные нейросети, боты и&nbsp;сервисы.</p>
           </button>
 
           <button type="button" class="track-card" data-jump-tab="clients">
@@ -883,7 +881,7 @@
               <span class="track-num">03 /</span>
               <span class="track-title">Хочу клиентов</span>
             </div>
-            <p class="track-desc">Изучай скрипты во&nbsp;вкладке&nbsp;3 и&nbsp;кидай работы в&nbsp;чат на&nbsp;разбор.</p>
+            <p class="track-desc">Изучай скрипты во&nbsp;вкладке&nbsp;3 и&nbsp;приноси работы в&nbsp;чат клуба на&nbsp;разбор.</p>
           </button>
         </div>
       </section>
@@ -891,11 +889,11 @@
       <!-- 3. ИНТЕРАКТИВНЫЕ ВКЛАДКИ -->
       <section class="tabs-section" id="workspace" aria-label="Разделы Базы знаний">
         <div class="tabs-bar" role="tablist">
-          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="lessons">
-            <span>01 / УРОКИ И&nbsp;РАЗБОРЫ</span>
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="prompts">
+            <span>01 / ПРОМПТЫ</span>
           </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="prompts">
-            <span>02 / ПРОМПТЫ И&nbsp;СЕРВИСЫ</span>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="services">
+            <span>02 / СЕРВИСЫ И&nbsp;ССЫЛКИ</span>
           </button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="clients">
             <span>03 / КЛИЕНТЫ И&nbsp;СКРИПТЫ</span>
@@ -903,162 +901,112 @@
         </div>
 
         <!-- ===============================================================
-             ВКЛАДКА 1: УРОКИ И РАЗБОРЫ
-             Как добавить новый урок: скопируй любой блок <article class="lesson-card ...">
+             ВКЛАДКА 1: ПРОМПТЫ (активна по умолчанию)
+             Как добавить новый промпт: скопируй любой блок <article class="prompt-card">
              =============================================================== -->
-        <div class="tab-panel is-active" data-panel="lessons" role="tabpanel">
-          <div class="lessons-grid">
+        <div class="tab-panel is-active" data-panel="prompts" role="tabpanel">
+          <div class="prompts-grid">
 
-            <!-- УРОК 01 (АКТИВНЫЙ) -->
-            <article class="lesson-card lesson-card--active">
+            <!-- ПРОМПТ 1 -->
+            <article class="prompt-card">
               <div>
-                <span class="badge badge--new">NEW</span>
-                <h3 class="lesson-title">Урок 01. Инструменты без&nbsp;дорогих подписок</h3>
-                <p class="lesson-desc">Какие нейросети я&nbsp;использую в&nbsp;работе, как в&nbsp;них зайти и&nbsp;почему не&nbsp;нужно платить сотни долларов за&nbsp;подписки.</p>
+                <div class="prompt-head">
+                  <h3 class="prompt-title">Реалистичный рекламный кадр</h3>
+                  <span class="prompt-meta">Image-to-Video / Реализм</span>
+                </div>
               </div>
-              <!-- ЗАМЕНИ #video-1 НА ССЫЛКУ НА ВИДЕОУРОК -->
-              <a href="#video-1" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-full">
-                <span>Смотреть урок</span>
+              <pre class="prompt-code" data-copy-source>Cinematic commercial shot, soft natural window lighting, subtle slow dolly-in camera movement, realistic skin texture, natural eye blink and gentle smile, shallow depth of field, 35mm lens, clean minimalist interior, 4k photorealistic, stable face consistency.</pre>
+              <button type="button" class="copy-btn" data-copy-btn>Скопировать</button>
+            </article>
+
+            <!-- ПРОМПТ 2 -->
+            <article class="prompt-card">
+              <div>
+                <div class="prompt-head">
+                  <h3 class="prompt-title">Стилизация под 3D-мультфильм</h3>
+                  <span class="prompt-meta">Стилизация / Мультфильм</span>
+                </div>
+              </div>
+              <pre class="prompt-code" data-copy-source>Stylized 3D animated character inspired by modern feature animation, expressive eyes, soft studio rim light, clean pastel background, smooth fluid motion, rich fabric textures, dynamic camera pan, high detail render, crisp edges.</pre>
+              <button type="button" class="copy-btn" data-copy-btn>Скопировать</button>
+            </article>
+
+            <!-- ПРОМПТ 3 -->
+            <article class="prompt-card">
+              <div>
+                <div class="prompt-head">
+                  <h3 class="prompt-title">Оживление фото «До / После»</h3>
+                  <span class="prompt-meta">Бьюти и клиники / Reels</span>
+                </div>
+              </div>
+              <pre class="prompt-code" data-copy-source>Smooth natural head turn from profile to camera, confident soft smile, clean clinic daylight, realistic hair physics, subtle breathing motion, steady handheld camera, ultra-sharp focus on face, no morphing artifacts.</pre>
+              <button type="button" class="copy-btn" data-copy-btn>Скопировать</button>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             ВКЛАДКА 2: СЕРВИСЫ И ССЫЛКИ
+             Как добавить новый сервис: скопируй любой блок <article class="service-card">
+             =============================================================== -->
+        <div class="tab-panel" data-panel="services" role="tabpanel">
+          <div class="services-grid">
+
+            <!-- СЕРВИС 1 -->
+            <article class="service-card">
+              <div>
+                <div class="service-head">
+                  <h3 class="service-name">Kling / Hailuo AI</h3>
+                  <span class="badge badge--free">БЕСПЛАТНО</span>
+                </div>
+                <p class="service-desc">Генерация плавных AI-видео из&nbsp;фотографий и&nbsp;оживление кадров. Есть ежедневные бесплатные кредиты.</p>
+              </div>
+              <!-- ЗАМЕНИ #service-1 НА РЕАЛЬНУЮ ССЫЛКУ -->
+              <a href="#service-1" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                <span>Перейти</span>
                 <span aria-hidden="true">→</span>
               </a>
             </article>
 
-            <!-- УРОК 02 (СКОРО) -->
-            <article class="lesson-card lesson-card--soon">
+            <!-- СЕРВИС 2 -->
+            <article class="service-card">
               <div>
-                <span class="badge badge--soon">СКОРО</span>
-                <h3 class="lesson-title">Урок 02. Практика: сборка AI-ролика с&nbsp;нуля</h3>
-                <p class="lesson-desc">Пошаговый разбор с&nbsp;экрана: от&nbsp;промпта до&nbsp;монтажа и&nbsp;сохранения реального лица.</p>
+                <div class="service-head">
+                  <h3 class="service-name">Агрегатор нейросетей</h3>
+                  <span class="badge badge--budget">БЮДЖЕТНО</span>
+                </div>
+                <p class="service-desc">Доступ к&nbsp;топовым моделям для&nbsp;картинок и&nbsp;видео с&nbsp;оплатой картой РФ без&nbsp;переплат за&nbsp;зарубежные подписки.</p>
               </div>
-              <div class="lesson-soon-note">Откроется в&nbsp;ближайшем обновлении</div>
+              <!-- ЗАМЕНИ #service-2 НА РЕАЛЬНУЮ ССЫЛКУ -->
+              <a href="#service-2" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                <span>Перейти</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </article>
 
-            <!-- УРОК 03 (СКОРО) -->
-            <article class="lesson-card lesson-card--soon">
+            <!-- СЕРВИС 3 -->
+            <article class="service-card">
               <div>
-                <span class="badge badge--soon">СКОРО</span>
-                <h3 class="lesson-title">Урок 03. Клиенты, упаковка и&nbsp;деньги</h3>
-                <p class="lesson-desc">Как упаковать ролики в&nbsp;Reels, чтобы писали заказчики, и&nbsp;сколько просить за&nbsp;работу.</p>
+                <div class="service-head">
+                  <h3 class="service-name">Upscale &amp; Монтаж</h3>
+                  <span class="badge badge--free">БЕСПЛАТНО</span>
+                </div>
+                <p class="service-desc">Улучшение чёткости лица и&nbsp;быстрая сборка финального ролика со&nbsp;звуком и&nbsp;субтитрами.</p>
               </div>
-              <div class="lesson-soon-note">Откроется в&nbsp;ближайшем обновлении</div>
+              <!-- ЗАМЕНИ #service-3 НА РЕАЛЬНУЮ ССЫЛКУ -->
+              <a href="#service-3" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                <span>Перейти</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </article>
 
           </div>
-        </div>
-
-        <!-- ===============================================================
-             ВКЛАДКА 2: ПРОМПТЫ И СЕРВИСЫ
-             Как добавить сервис: скопируй <article class="service-card">
-             Как добавить промпт: скопируй <article class="prompt-card">
-             =============================================================== -->
-        <div class="tab-panel" data-panel="prompts" role="tabpanel">
-
-          <!-- ПОДБЛОК: МОИ БЮДЖЕТНЫЕ СЕРВИСЫ -->
-          <div class="subblock">
-            <div class="section-marker">
-              <span class="dot-teal" aria-hidden="true"></span>
-              <h3 class="section-marker-text">Мои бюджетные сервисы</h3>
-            </div>
-
-            <div class="services-grid">
-              <!-- СЕРВИС 1 -->
-              <article class="service-card">
-                <div>
-                  <div class="service-head">
-                    <h4 class="service-name">Kling / Hailuo AI</h4>
-                    <span class="badge badge--free">БЕСПЛАТНО</span>
-                  </div>
-                  <p class="service-desc">Генерация плавных AI-видео из&nbsp;фотографий и&nbsp;оживление кадров. Есть ежедневные бесплатные кредиты.</p>
-                </div>
-                <a href="#service-1" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
-                  <span>Перейти</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </article>
-
-              <!-- СЕРВИС 2 -->
-              <article class="service-card">
-                <div>
-                  <div class="service-head">
-                    <h4 class="service-name">Агрегатор нейросетей</h4>
-                    <span class="badge badge--budget">БЮДЖЕТНО</span>
-                  </div>
-                  <p class="service-desc">Доступ к&nbsp;топовым моделям для&nbsp;картинок и&nbsp;видео с&nbsp;оплатой картой РФ без&nbsp;переплат за&nbsp;зарубежные подписки.</p>
-                </div>
-                <a href="#service-2" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
-                  <span>Перейти</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </article>
-
-              <!-- СЕРВИС 3 -->
-              <article class="service-card">
-                <div>
-                  <div class="service-head">
-                    <h4 class="service-name">Upscale &amp; Монтаж</h4>
-                    <span class="badge badge--free">БЕСПЛАТНО</span>
-                  </div>
-                  <p class="service-desc">Улучшение чёткости лица и&nbsp;быстрая сборка финального ролика со&nbsp;звуком и&nbsp;субтитрами.</p>
-                </div>
-                <a href="#service-3" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
-                  <span>Перейти</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </article>
-            </div>
-          </div>
-
-          <!-- ПОДБЛОК: РАБОЧИЕ ПРОМПТЫ -->
-          <div class="subblock">
-            <div class="section-marker">
-              <span class="dot-teal" aria-hidden="true"></span>
-              <h3 class="section-marker-text">Рабочие промпты</h3>
-            </div>
-
-            <div class="prompts-grid">
-              <!-- ПРОМПТ 1 -->
-              <article class="prompt-card">
-                <div>
-                  <div class="prompt-head">
-                    <h4 class="prompt-title">Реалистичный рекламный кадр</h4>
-                    <span class="prompt-meta">Image-to-Video / Реализм</span>
-                  </div>
-                </div>
-                <pre class="prompt-code" data-copy-source>Cinematic commercial shot, soft natural window lighting, subtle slow dolly-in camera movement, realistic skin texture, natural eye blink and gentle smile, shallow depth of field, 35mm lens, clean minimalist interior, 4k photorealistic, stable face consistency.</pre>
-                <button type="button" class="copy-btn" data-copy-btn>Скопировать</button>
-              </article>
-
-              <!-- ПРОМПТ 2 -->
-              <article class="prompt-card">
-                <div>
-                  <div class="prompt-head">
-                    <h4 class="prompt-title">Стилизация под 3D-мультфильм</h4>
-                    <span class="prompt-meta">Стилизация / Мультфильм</span>
-                  </div>
-                </div>
-                <pre class="prompt-code" data-copy-source>Stylized 3D animated character inspired by modern feature animation, expressive eyes, soft studio rim light, clean pastel background, smooth fluid motion, rich fabric textures, dynamic camera pan, high detail render, crisp edges.</pre>
-                <button type="button" class="copy-btn" data-copy-btn>Скопировать</button>
-              </article>
-
-              <!-- ПРОМПТ 3 -->
-              <article class="prompt-card">
-                <div>
-                  <div class="prompt-head">
-                    <h4 class="prompt-title">Оживление фото «До / После»</h4>
-                    <span class="prompt-meta">Бьюти и клиники / Reels</span>
-                  </div>
-                </div>
-                <pre class="prompt-code" data-copy-source>Smooth natural head turn from profile to camera, confident soft smile, clean clinic daylight, realistic hair physics, subtle breathing motion, steady handheld camera, ultra-sharp focus on face, no morphing artifacts.</pre>
-                <button type="button" class="copy-btn" data-copy-btn>Скопировать</button>
-              </article>
-            </div>
-          </div>
-
         </div>
 
         <!-- ===============================================================
              ВКЛАДКА 3: КЛИЕНТЫ И СКРИПТЫ
-             Как добавить скрипт: скопируй <article class="prompt-card">
+             Как добавить новый скрипт: скопируй блок <article class="prompt-card">
              =============================================================== -->
         <div class="tab-panel" data-panel="clients" role="tabpanel">
           <div class="clients-grid">
@@ -1089,7 +1037,7 @@
                 <h3 class="lesson-title">Чек-лист: как оформить кейс в&nbsp;Reels</h3>
                 <p class="lesson-desc">Пошаговая структура ролика-кейса, цепляющий заголовок на&nbsp;обложку и&nbsp;призыв к&nbsp;действию, после которого клиенты сами пишут в&nbsp;директ.</p>
               </div>
-              <div class="lesson-soon-note">Появится вместе с&nbsp;Уроком&nbsp;03</div>
+              <div class="lesson-soon-note">Скоро добавлю в&nbsp;этот раздел</div>
             </article>
 
           </div>
@@ -1097,7 +1045,7 @@
       </section>
     </main>
 
-    <!-- 7. МИНИМАЛИСТИЧНЫЙ ФУТЕР -->
+    <!-- МИНИМАЛИСТИЧНЫЙ ФУТЕР -->
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>Закрытый клуб НЕЙРОТРУ &bull; Материалы только для&nbsp;участников</span>
