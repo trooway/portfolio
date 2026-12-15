@@ -1530,7 +1530,7 @@
             </svg>
           </a>
           <a href="#tariffs" class="hero-menu-row" data-load-reveal="440">
-            <span>Тарифы клуба (от&nbsp;2&nbsp;990&nbsp;₽)</span>
+            <span>Тарифы клуба (от&nbsp;3&nbsp;490&nbsp;₽)</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <polyline points="14 6 20 12 14 18"></polyline>
@@ -1691,7 +1691,7 @@
             </ul>
           </div>
 
-          <a href="#pay-1m" class="btn-black">
+          <a href="https://yookassa.ru/my/i/ayGljvY0FFjl/l" target="_blank" rel="noopener noreferrer" class="btn-black" data-pay-link>
             <span>Оплатить 3&nbsp;490&nbsp;₽</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -1736,7 +1736,7 @@
             </ul>
           </div>
 
-          <a href="#pay-3m" class="btn-black">
+          <a href="https://yookassa.ru/my/i/ayGmMBhVJ4kA/l" target="_blank" rel="noopener noreferrer" class="btn-black" data-pay-link>
             <span>Оплатить 9&nbsp;490&nbsp;₽</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -1784,7 +1784,7 @@
             </ul>
           </div>
 
-          <a href="#pay-6m" class="btn-black">
+          <a href="https://yookassa.ru/my/i/ayGmVPs89Ifx/l" target="_blank" rel="noopener noreferrer" class="btn-black" data-pay-link>
             <span>Оплатить 16&nbsp;990&nbsp;₽</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -1825,7 +1825,7 @@
             <p class="workshop-note">Включает 1&nbsp;месяц доступа в&nbsp;клуб «НЕЙРОТРУ» и&nbsp;неделю личной поддержки.</p>
           </div>
 
-          <a href="#pay-workshop" class="btn-black btn-teal">
+          <a href="https://yookassa.ru/my/i/ayGmboTacMM7/l" target="_blank" rel="noopener noreferrer" class="btn-black btn-teal" data-pay-link>
             <span>Оплатить / Записаться</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -1914,6 +1914,15 @@
 
   <script>
     (function () {
+      // ================= ПЕРЕХОД НА WELCOME-СТРАНИЦУ ПРИ КЛИКЕ НА ОПЛАТУ =================
+      document.querySelectorAll('[data-pay-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setTimeout(function () {
+            window.location.href = 'welcome-nt94x.html';
+          }, 300);
+        });
+      });
+
       // ================= ПОЛОСКА ПРОГРЕССА И УМНАЯ НАВИГАЦИЯ =================
       var progressBar = document.getElementById('scroll-progress');
       var stickyNav = document.getElementById('sticky-nav');
