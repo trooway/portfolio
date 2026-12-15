@@ -335,7 +335,7 @@
       border: 1px solid var(--line-paper);
       border-left: 3px solid var(--accent-teal);
       padding: 16px 18px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       font-size: 14px;
       line-height: 1.55;
       color: var(--ink-dark);
@@ -343,6 +343,21 @@
 
     .start-callout strong {
       font-weight: 700;
+    }
+
+    .chrome-note {
+      background-color: var(--bg-white);
+      border: 1px solid var(--line-paper);
+      border-left: 3px solid var(--bg-black);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-graphite);
+    }
+
+    .chrome-note strong {
+      color: var(--ink-dark);
     }
 
     .tracks-grid {
@@ -923,7 +938,11 @@
         </div>
 
         <div class="start-callout">
-          Все видео-уроки и&nbsp;PDF-гайды находятся под&nbsp;защитой внутри <strong>закрытого Telegram-клуба</strong>, а&nbsp;этот Портал — рабочий арсенал, где можно в&nbsp;1&nbsp;клик копировать шаблоны промптов, открывать проверенные сервисы и&nbsp;брать скрипты для&nbsp;клиентов.
+          Все видео-уроки и&nbsp;PDF-гайды находятся под&nbsp;защитой внутри <strong>закрытого Telegram-клуба</strong>, а&nbsp;этот Портал — рабочий арсенал для&nbsp;копирования промптов, скриптов и&nbsp;перехода по&nbsp;проверенным ссылкам в&nbsp;1&nbsp;клик.
+        </div>
+
+        <div class="chrome-note">
+          <strong>Важно про браузер:</strong> для&nbsp;работы со&nbsp;всеми нейросетями используйте браузер <strong>Google Chrome</strong> — в&nbsp;нём корректно работает предпросмотр, всё быстро загружается и&nbsp;ставится нужное расширение для&nbsp;Google Flow.
         </div>
 
         <div class="tracks-grid">
@@ -940,7 +959,7 @@
               <span class="track-num">02 /</span>
               <span class="track-title">Настраиваю инструменты</span>
             </div>
-            <p class="track-desc">Переходи во&nbsp;вкладку&nbsp;2 — там собраны проверенные ссылки и&nbsp;нейросети из&nbsp;Урока&nbsp;01.</p>
+            <p class="track-desc">Переходи во&nbsp;вкладку&nbsp;2 — там собраны VPN, расширение для&nbsp;Chrome и&nbsp;проверенные ссылки на&nbsp;подписки.</p>
           </button>
 
           <button type="button" class="track-card" data-jump-tab="clients">
@@ -968,7 +987,7 @@
         </div>
 
         <!-- ===============================================================
-             ВКЛАДКА 1: ПРОМПТЫ (пока заглушка «Скоро дополним»)
+             ВКЛАДКА 1: ПРОМПТЫ (активна по умолчанию)
              Когда появятся шаблоны, замени блок ниже на сетку <div class="prompts-grid">
              с карточками <article class="prompt-card">
              =============================================================== -->
@@ -984,53 +1003,69 @@
         </div>
 
         <!-- ===============================================================
-             ВКЛАДКА 2: СЕРВИСЫ И ССЫЛКИ (УРОК 01)
-             Оставлены только VEO3 SHOP (3 мес) и Playerok (3 мес)
+             ВКЛАДКА 2: СЕРВИСЫ И ССЫЛКИ
              =============================================================== -->
         <div class="tab-panel" data-panel="services" role="tabpanel">
 
-          <!-- ПОДБЛОК 0: VPN ДЛЯ РАБОТЫ (УРОК 00) -->
+          <!-- ПОДБЛОК 1: 01 / VPN И БРАУЗЕР (УРОК 00) -->
           <div class="subblock">
             <div class="section-marker">
               <span class="dot-teal" aria-hidden="true"></span>
-              <h3 class="section-marker-text">VPN ДЛЯ&nbsp;РАБОТЫ (УРОК 00)</h3>
-            </div>
-
-            <article class="service-card service-card--featured">
-              <div>
-                <h4 class="service-name">VLESS Space + приложение Happ (для&nbsp;стабильной работы Gemini и&nbsp;Google Flow)</h4>
-                <p class="service-desc">Проверенный VPN на&nbsp;протоколе VLESS с&nbsp;отдельными серверами под&nbsp;Gemini. Скачай приложение Happ, оформи подписку в&nbsp;боте и&nbsp;нажми «Добавить в&nbsp;Happ».</p>
-              </div>
-              <div class="service-actions">
-                <a href="https://t.me/vless_space_bot" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-full">
-                  <span>Открыть бота</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-                <a href="https://t.me/vless_space" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
-                  <span>Канал сервиса</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </article>
-          </div>
-
-          <!-- ПОДБЛОК 1: ПОДКЛЮЧЕНИЕ ПОДПИСОК (УРОК 01) -->
-          <div class="subblock">
-            <div class="section-marker">
-              <span class="dot-teal" aria-hidden="true"></span>
-              <h3 class="section-marker-text">ПОДКЛЮЧЕНИЕ ПОДПИСОК (УРОК 01)</h3>
+              <h3 class="section-marker-text">01 / VPN И&nbsp;БРАУЗЕР (УРОК 00)</h3>
             </div>
 
             <div class="services-grid">
 
-              <!-- КАРТОЧКА 1 (РЕКОМЕНДУЮ) -->
+              <!-- КАРТОЧКА 1: VLESS SPACE + HAPP -->
+              <article class="service-card service-card--featured">
+                <div>
+                  <h4 class="service-name">VLESS Space + приложение Happ (VPN для&nbsp;Gemini и&nbsp;Google Flow)</h4>
+                  <p class="service-desc">Проверенный VPN на&nbsp;протоколе VLESS с&nbsp;отдельными серверами под&nbsp;Gemini. Скачайте приложение Happ, оформите подписку в&nbsp;боте и&nbsp;нажмите «Добавить в&nbsp;Happ».</p>
+                </div>
+                <div class="service-actions">
+                  <a href="https://t.me/vless_space_bot" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-full">
+                    <span>Открыть бота</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a href="https://t.me/vless_space" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                    <span>Канал сервиса</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- КАРТОЧКА 2: AI FLOW BYPASSER -->
+              <article class="service-card">
+                <div>
+                  <h4 class="service-name">AI Flow Bypasser (расширение для&nbsp;Google Chrome)</h4>
+                  <p class="service-desc">Бесплатное расширение, которое открывает доступ к&nbsp;Google Flow на&nbsp;российском Gmail без&nbsp;смены региона. Нужен только для&nbsp;Flow (Google Vids и&nbsp;Gemini работают без&nbsp;него, достаточно VPN).</p>
+                </div>
+                <a href="https://chromewebstore.google.com/detail/ai-flow-bypasser/jofnbcbbmnehkjplomlbdocilobmggai" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                  <span>Установить в&nbsp;Chrome</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- ПОДБЛОК 2: 02 / ПОДКЛЮЧЕНИЕ ПОДПИСОК (УРОК 01) -->
+          <div class="subblock">
+            <div class="section-marker">
+              <span class="dot-teal" aria-hidden="true"></span>
+              <h3 class="section-marker-text">02 / ПОДКЛЮЧЕНИЕ ПОДПИСОК (УРОК 01)</h3>
+            </div>
+
+            <div class="services-grid">
+
+              <!-- КАРТОЧКА 3: VEO3 SHOP (РЕКОМЕНДУЮ) -->
               <article class="service-card service-card--featured">
                 <div>
                   <div class="service-badge-wrap">
                     <span class="badge badge--new">РЕКОМЕНДУЮ / ПРОЩЕ ВСЕГО</span>
                   </div>
-                  <h4 class="service-name">VEO3 SHOP — Google AI Pro на&nbsp;3&nbsp;месяца (~1&nbsp;290&nbsp;₽ / ~430&nbsp;₽ в&nbsp;мес)</h4>
-                  <p class="service-desc">Готовый аккаунт Google с&nbsp;доступом к&nbsp;Google Flow (Veo&nbsp;3.1 / Omni&nbsp;1.2), Vids (500&nbsp;сек), Gemini и&nbsp;Nano Banana&nbsp;2&nbsp;Pro. Выдаётся сразу с&nbsp;инструкцией и&nbsp;поддержкой. В&nbsp;меню бота: Каталог → Google AI → 3&nbsp;месяца.</p>
+                  <h4 class="service-name">VEO3 SHOP — Google AI Pro на&nbsp;3&nbsp;месяца (1&nbsp;290&nbsp;₽ / ~430&nbsp;₽ в&nbsp;мес)</h4>
+                  <p class="service-desc">Готовый аккаунт Google с&nbsp;доступом к&nbsp;Google Flow (Veo&nbsp;3.1 / Omni&nbsp;1.2), Vids (500&nbsp;сек), обновлённому Gemini и&nbsp;Nano Banana&nbsp;2&nbsp;Pro. В&nbsp;боте: Каталог → Google AI → 3&nbsp;месяца.</p>
                 </div>
                 <a href="https://t.me/Veo3_shop_bot?start=ref_5453801045" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-full">
                   <span>Перейти в&nbsp;бота</span>
@@ -1038,13 +1073,37 @@
                 </a>
               </article>
 
-              <!-- КАРТОЧКА 2 (PLAYEROK 3 МЕСЯЦА) -->
+              <!-- КАРТОЧКА 4: PLAYEROK GOOGLE AI PRO 3 МЕС -->
               <article class="service-card">
                 <div>
-                  <h4 class="service-name">Playerok — Google AI / Gemini Pro на&nbsp;свой Gmail (3&nbsp;месяца)</h4>
-                  <p class="service-desc">Бюджетный вариант подключения подписки на&nbsp;свой личный аккаунт Google на&nbsp;3&nbsp;месяца (перед покупкой проверяй актуальные отзывы и&nbsp;описание тарифа Google AI Pro). Перед входом в&nbsp;Google Flow нужно подать заявку на&nbsp;смену региона аккаунта на&nbsp;США (United States / New York).</p>
+                  <h4 class="service-name">Playerok — Google AI Pro на&nbsp;свой Gmail (3&nbsp;месяца)</h4>
+                  <p class="service-desc">Моя личная рекомендация бюджетного подключения на&nbsp;свой аккаунт на&nbsp;3&nbsp;месяца (также можно выбрать любого продавца на&nbsp;Playerok с&nbsp;высоким рейтингом и&nbsp;тарифом именно Google AI Pro).</p>
                 </div>
                 <a href="https://playerok.com/products/efbd9985ba75-gemini-pro-na-3-mesyaca-na-vash-akkaunt" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                  <span>Открыть на&nbsp;Playerok</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
+
+              <!-- КАРТОЧКА 5: PLAYEROK CHATGPT GO -->
+              <article class="service-card">
+                <div>
+                  <h4 class="service-name">Playerok — ChatGPT Go (1&nbsp;месяц, автовыдача)</h4>
+                  <p class="service-desc">Оптимальный недорогой тариф — его лимитов с&nbsp;головой хватает для&nbsp;генерации исходных кадров в&nbsp;GPT Image.</p>
+                </div>
+                <a href="https://playerok.com/products/f46c2253c6bc-avtovydacha-24-7-62-cgpt-go-1-mesyac" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                  <span>Открыть на&nbsp;Playerok</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
+
+              <!-- КАРТОЧКА 6: PLAYEROK CHATGPT PLUS -->
+              <article class="service-card">
+                <div>
+                  <h4 class="service-name">Playerok — ChatGPT Plus</h4>
+                  <p class="service-desc">Расширенный тариф ChatGPT для&nbsp;тех, кому нужен максимум возможностей.</p>
+                </div>
+                <a href="https://playerok.com/products/8d3b79f730c8-doplata-cgpt" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
                   <span>Открыть на&nbsp;Playerok</span>
                   <span aria-hidden="true">→</span>
                 </a>
@@ -1053,36 +1112,36 @@
             </div>
           </div>
 
-          <!-- ПОДБЛОК 2: РАБОЧИЕ НЕЙРОСЕТИ -->
+          <!-- ПОДБЛОК 3: 03 / РАБОЧИЕ НЕЙРОСЕТИ -->
           <div class="subblock">
             <div class="section-marker">
               <span class="dot-teal" aria-hidden="true"></span>
-              <h3 class="section-marker-text">РАБОЧИЕ НЕЙРОСЕТИ</h3>
+              <h3 class="section-marker-text">03 / РАБОЧИЕ НЕЙРОСЕТИ</h3>
             </div>
 
             <div class="tools-grid">
               <article class="tool-card">
                 <span class="tool-num">01</span>
                 <h4 class="tool-name">Google Flow (Veo&nbsp;3.1 + Nano Banana)</h4>
-                <p class="tool-desc">Генерация видео и&nbsp;кадров</p>
+                <p class="tool-desc">Генерация видео и&nbsp;кадров (в&nbsp;Chrome с&nbsp;расширением AI Flow Bypasser)</p>
               </article>
 
               <article class="tool-card">
                 <span class="tool-num">02</span>
                 <h4 class="tool-name">Google Vids</h4>
-                <p class="tool-desc">Генерация видео (500&nbsp;сек в&nbsp;тарифе Pro)</p>
+                <p class="tool-desc">Генерация видео (500&nbsp;сек в&nbsp;тарифе Pro, работает без&nbsp;расширения)</p>
               </article>
 
               <article class="tool-card">
                 <span class="tool-num">03</span>
                 <h4 class="tool-name">Gemini</h4>
-                <p class="tool-desc">Работа с&nbsp;текстами, фото и&nbsp;видео</p>
+                <p class="tool-desc">Обновлённая умная модель для&nbsp;написания сценариев, промптов и&nbsp;работы с&nbsp;текстом</p>
               </article>
 
               <article class="tool-card">
                 <span class="tool-num">04</span>
                 <h4 class="tool-name">ChatGPT (GPT Image)</h4>
-                <p class="tool-desc">Промпты, сценарии и&nbsp;исходные кадры (отлично держит свет и&nbsp;сложный стиль)</p>
+                <p class="tool-desc">Генерация сложных исходных кадров с&nbsp;красивым светом и&nbsp;стилем</p>
               </article>
             </div>
           </div>
