@@ -470,16 +470,6 @@
       border: 1px solid var(--line-paper);
     }
 
-    .badge--free {
-      background-color: var(--accent-teal);
-      color: var(--ink-white);
-    }
-
-    .badge--budget {
-      background-color: var(--bg-black);
-      color: var(--ink-white);
-    }
-
     /* ================= КАРТОЧКИ ЗАГЛУШЕК / ЧЕК-ЛИСТОВ ================= */
     .lesson-card {
       background-color: var(--bg-white);
@@ -516,6 +506,7 @@
       font-size: 14px;
       line-height: 1.55;
       color: var(--ink-graphite);
+      max-width: 680px;
     }
 
     .lesson-soon-note {
@@ -920,16 +911,16 @@
         </div>
 
         <div class="start-callout">
-          Все видео-уроки и&nbsp;PDF-гайды находятся под&nbsp;защитой внутри <strong>закрытого Telegram-клуба</strong>, а&nbsp;этот Портал — рабочий арсенал, где можно в&nbsp;1&nbsp;клик копировать промпты, открывать проверенные сервисы и&nbsp;брать скрипты для&nbsp;клиентов.
+          Все видео-уроки и&nbsp;PDF-гайды находятся под&nbsp;защитой внутри <strong>закрытого Telegram-клуба</strong>, а&nbsp;этот Портал — рабочий арсенал, где можно в&nbsp;1&nbsp;клик копировать шаблоны промптов, открывать проверенные сервисы и&nbsp;брать скрипты для&nbsp;клиентов.
         </div>
 
         <div class="tracks-grid">
           <button type="button" class="track-card" data-jump-tab="prompts">
             <div class="track-head">
               <span class="track-num">01 /</span>
-              <span class="track-title">Нужен результат в&nbsp;генерации</span>
+              <span class="track-title">Шаблоны промптов</span>
             </div>
-            <p class="track-desc">Забирай готовые промпты во&nbsp;вкладке&nbsp;1 и&nbsp;копируй в&nbsp;1&nbsp;клик.</p>
+            <p class="track-desc">Раздел наполнится рабочими структурами для&nbsp;фото и&nbsp;видео сразу после выхода урока.</p>
           </button>
 
           <button type="button" class="track-card" data-jump-tab="services">
@@ -965,54 +956,24 @@
         </div>
 
         <!-- ===============================================================
-             ВКЛАДКА 1: ПРОМПТЫ (активна по умолчанию)
-             Как добавить новый промпт: скопируй любой блок <article class="prompt-card">
+             ВКЛАДКА 1: ПРОМПТЫ (пока заглушка «Скоро дополним»)
+             Когда появятся шаблоны, замени блок ниже на сетку <div class="prompts-grid">
+             с карточками <article class="prompt-card">
              =============================================================== -->
         <div class="tab-panel is-active" data-panel="prompts" role="tabpanel">
-          <div class="prompts-grid">
-
-            <!-- ПРОМПТ 1 -->
-            <article class="prompt-card">
-              <div>
-                <div class="prompt-head">
-                  <h3 class="prompt-title">Реалистичный рекламный кадр</h3>
-                  <span class="prompt-meta">Image-to-Video / Реализм</span>
-                </div>
-              </div>
-              <pre class="prompt-code" data-copy-source>Cinematic commercial shot, soft natural window lighting, subtle slow dolly-in camera movement, realistic skin texture, natural eye blink and gentle smile, shallow depth of field, 35mm lens, clean minimalist interior, 4k photorealistic, stable face consistency.</pre>
-              <button type="button" class="copy-btn" data-copy-btn>Скопировать</button>
-            </article>
-
-            <!-- ПРОМПТ 2 -->
-            <article class="prompt-card">
-              <div>
-                <div class="prompt-head">
-                  <h3 class="prompt-title">Стилизация под 3D-мультфильм</h3>
-                  <span class="prompt-meta">Стилизация / Мультфильм</span>
-                </div>
-              </div>
-              <pre class="prompt-code" data-copy-source>Stylized 3D animated character inspired by modern feature animation, expressive eyes, soft studio rim light, clean pastel background, smooth fluid motion, rich fabric textures, dynamic camera pan, high detail render, crisp edges.</pre>
-              <button type="button" class="copy-btn" data-copy-btn>Скопировать</button>
-            </article>
-
-            <!-- ПРОМПТ 3 -->
-            <article class="prompt-card">
-              <div>
-                <div class="prompt-head">
-                  <h3 class="prompt-title">Оживление фото «До / После»</h3>
-                  <span class="prompt-meta">Бьюти и клиники / Reels</span>
-                </div>
-              </div>
-              <pre class="prompt-code" data-copy-source>Smooth natural head turn from profile to camera, confident soft smile, clean clinic daylight, realistic hair physics, subtle breathing motion, steady handheld camera, ultra-sharp focus on face, no morphing artifacts.</pre>
-              <button type="button" class="copy-btn" data-copy-btn>Скопировать</button>
-            </article>
-
-          </div>
+          <article class="lesson-card lesson-card--soon">
+            <div>
+              <span class="badge badge--soon">СКОРО ДОПОЛНИМ</span>
+              <h3 class="lesson-title">Структуры и&nbsp;шаблоны промптов для&nbsp;фото и&nbsp;видео</h3>
+              <p class="lesson-desc">Здесь появятся не&nbsp;случайные одноразовые тексты, а&nbsp;проверенные формулы и&nbsp;шаблоны: из&nbsp;каких элементов должен состоять сильный промпт, чтобы кадр и&nbsp;видео получались кинематографичными и&nbsp;стабильными. Добавлю раздел сразу после выхода следующего видео-урока в&nbsp;клубе.</p>
+            </div>
+            <div class="lesson-soon-note">Обновится вместе с&nbsp;выходом видео-урока</div>
+          </article>
         </div>
 
         <!-- ===============================================================
              ВКЛАДКА 2: СЕРВИСЫ И ССЫЛКИ (УРОК 01)
-             Как добавить новый сервис: скопируй любой блок <article class="service-card">
+             Оставлены только VEO3 SHOP (3 мес) и Playerok (3 мес)
              =============================================================== -->
         <div class="tab-panel" data-panel="services" role="tabpanel">
 
@@ -1040,37 +1001,13 @@
                 </a>
               </article>
 
-              <!-- КАРТОЧКА 2 -->
-              <article class="service-card">
-                <div>
-                  <h4 class="service-name">Playerok — Google AI Pro на&nbsp;свой Gmail (1&nbsp;месяц)</h4>
-                  <p class="service-desc">Подключение подписки (Veo&nbsp;3.1, Vids 500&nbsp;сек) на&nbsp;твой личный аккаунт Google. Перед входом в&nbsp;Google Flow нужно подать заявку на&nbsp;смену региона аккаунта на&nbsp;США (United States / New York, отметить пункты I&nbsp;live here, I&nbsp;moved here in&nbsp;the past year, I&nbsp;travel often).</p>
-                </div>
-                <a href="https://playerok.com/products/645de6890370-google-ai-pro-1-mes-na-vash-gmail-semya-5-tb-veo-31" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
-                  <span>Открыть на&nbsp;Playerok</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </article>
-
-              <!-- КАРТОЧКА 3 -->
+              <!-- КАРТОЧКА 2 (PLAYEROK 3 МЕСЯЦА) -->
               <article class="service-card">
                 <div>
                   <h4 class="service-name">Playerok — Google AI / Gemini Pro на&nbsp;свой Gmail (3&nbsp;месяца)</h4>
-                  <p class="service-desc">Альтернативный бюджетный вариант подключения на&nbsp;свой аккаунт на&nbsp;3&nbsp;месяца (перед покупкой всегда проверяй актуальные отзывы и&nbsp;описание тарифа Google AI Pro).</p>
+                  <p class="service-desc">Бюджетный вариант подключения подписки на&nbsp;свой личный аккаунт Google на&nbsp;3&nbsp;месяца (перед покупкой проверяй актуальные отзывы и&nbsp;описание тарифа Google AI Pro). Перед входом в&nbsp;Google Flow нужно подать заявку на&nbsp;смену региона аккаунта на&nbsp;США (United States / New York).</p>
                 </div>
                 <a href="https://playerok.com/products/efbd9985ba75-gemini-pro-na-3-mesyaca-na-vash-akkaunt" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
-                  <span>Открыть на&nbsp;Playerok</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </article>
-
-              <!-- КАРТОЧКА 4 -->
-              <article class="service-card">
-                <div>
-                  <h4 class="service-name">Playerok — ChatGPT Go (1&nbsp;месяц, автовыдача)</h4>
-                  <p class="service-desc">Для&nbsp;старта хватит бесплатного ChatGPT, но&nbsp;для&nbsp;плотной работы и&nbsp;генерации кадров в&nbsp;GPT Image без&nbsp;урезанных лимитов удобно взять недорогой доступ на&nbsp;месяц.</p>
-                </div>
-                <a href="https://playerok.com/products/ca1df165344b-cgpt-go-avtovydacha-24-7-na-1-mesyac" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
                   <span>Открыть на&nbsp;Playerok</span>
                   <span aria-hidden="true">→</span>
                 </a>
