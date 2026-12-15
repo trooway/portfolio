@@ -688,6 +688,18 @@
       color: var(--ink-graphite);
     }
 
+    .service-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .service-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Компактная сетка рабочих нейросетей (4 карточки) */
     .tools-grid {
       display: grid;
@@ -976,6 +988,31 @@
              Оставлены только VEO3 SHOP (3 мес) и Playerok (3 мес)
              =============================================================== -->
         <div class="tab-panel" data-panel="services" role="tabpanel">
+
+          <!-- ПОДБЛОК 0: VPN ДЛЯ РАБОТЫ (УРОК 00) -->
+          <div class="subblock">
+            <div class="section-marker">
+              <span class="dot-teal" aria-hidden="true"></span>
+              <h3 class="section-marker-text">VPN ДЛЯ&nbsp;РАБОТЫ (УРОК 00)</h3>
+            </div>
+
+            <article class="service-card service-card--featured">
+              <div>
+                <h4 class="service-name">VLESS Space + приложение Happ (для&nbsp;стабильной работы Gemini и&nbsp;Google Flow)</h4>
+                <p class="service-desc">Проверенный VPN на&nbsp;протоколе VLESS с&nbsp;отдельными серверами под&nbsp;Gemini. Скачай приложение Happ, оформи подписку в&nbsp;боте и&nbsp;нажми «Добавить в&nbsp;Happ».</p>
+              </div>
+              <div class="service-actions">
+                <a href="https://t.me/vless_space_bot" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-full">
+                  <span>Открыть бота</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a href="https://t.me/vless_space" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+                  <span>Канал сервиса</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </div>
 
           <!-- ПОДБЛОК 1: ПОДКЛЮЧЕНИЕ ПОДПИСОК (УРОК 01) -->
           <div class="subblock">
