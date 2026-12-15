@@ -1167,10 +1167,17 @@
       flex-direction: column;
     }
 
+    .modal-box--confirm {
+      max-width: 520px;
+      background-color: var(--bg-white);
+      border-top: 3px solid var(--accent-teal);
+    }
+
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       padding: 14px 16px;
       border-bottom: 1px solid var(--line-paper);
     }
@@ -1186,6 +1193,7 @@
     .modal-close {
       width: 32px;
       height: 32px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1213,6 +1221,63 @@
       color: var(--ink-dark);
       font-size: 14px;
       margin-top: 6px;
+    }
+
+    .confirm-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-teal);
+    }
+
+    .confirm-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-teal);
+      flex-shrink: 0;
+    }
+
+    .confirm-text {
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--ink-dark);
+    }
+
+    .confirm-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .confirm-btn-access {
+      background-color: var(--accent-teal);
+      color: var(--ink-white);
+    }
+
+    .confirm-btn-access:hover {
+      background-color: var(--bg-black);
+      color: var(--ink-white);
+    }
+
+    .confirm-close-link {
+      align-self: center;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-graphite);
+      transition: color 150ms ease;
+    }
+
+    .confirm-close-link:hover {
+      color: var(--ink-dark);
     }
 
     /* ================= MOTION / REVEALS ================= */
@@ -1900,6 +1965,36 @@
     </div>
   </footer>
 
+  <!-- МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ ПОСЛЕ ОПЛАТЫ -->
+  <div class="modal" id="payment-confirm-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="payment-confirm-title">
+    <div class="modal-backdrop" data-close-payment-modal></div>
+    <div class="modal-box modal-box--confirm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="payment-confirm-title">Оплата открылась в&nbsp;новой вкладке</h3>
+        <button type="button" class="modal-close" data-close-payment-modal aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <span class="confirm-status">
+          <span class="confirm-dot" aria-hidden="true"></span>
+          <span>Ожидаем завершение оплаты в&nbsp;ЮKassa</span>
+        </span>
+        <p class="confirm-text">
+          Завершите оплату в&nbsp;ЮKassa, затем вернитесь сюда и&nbsp;нажмите кнопку ниже, чтобы заполнить анкету участника и&nbsp;получить доступ в&nbsp;закрытый клуб.
+        </p>
+        <div class="confirm-actions">
+          <a href="welcome-nt94x.html" class="btn-black confirm-btn-access">
+            <span>Я&nbsp;оплатил(а) — получить доступ</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <polyline points="14 6 20 12 14 18"></polyline>
+            </svg>
+          </a>
+          <button type="button" class="confirm-close-link" data-close-payment-modal>Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ОФЕРТЫ И ПОЛИТИКИ -->
   <div class="modal" id="legal-modal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close-modal></div>
@@ -1914,13 +2009,31 @@
 
   <script>
     (function () {
-      // ================= ПЕРЕХОД НА WELCOME-СТРАНИЦУ ПРИ КЛИКЕ НА ОПЛАТУ =================
+      // ================= ПЛАШКА ПОДТВЕРЖДЕНИЯ ПОСЛЕ КЛИКА НА ОПЛАТУ =================
+      var paymentModal = document.getElementById('payment-confirm-modal');
+
+      function openPaymentModal() {
+        if (!paymentModal) return;
+        paymentModal.classList.add('is-open');
+        paymentModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+      }
+
+      function closePaymentModal() {
+        if (!paymentModal) return;
+        paymentModal.classList.remove('is-open');
+        paymentModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+      }
+
       document.querySelectorAll('[data-pay-link]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          setTimeout(function () {
-            window.location.href = 'welcome-nt94x.html';
-          }, 300);
+          openPaymentModal();
         });
+      });
+
+      document.querySelectorAll('[data-close-payment-modal]').forEach(function (el) {
+        el.addEventListener('click', closePaymentModal);
       });
 
       // ================= ПОЛОСКА ПРОГРЕССА И УМНАЯ НАВИГАЦИЯ =================
@@ -2022,7 +2135,10 @@
       });
 
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeLegalModal();
+        if (e.key === 'Escape') {
+          if (paymentModal && paymentModal.classList.contains('is-open')) closePaymentModal();
+          if (modal && modal.classList.contains('is-open')) closeLegalModal();
+        }
       });
 
       // ================= АНИМАЦИИ ПОЯВЛЕНИЯ =================
