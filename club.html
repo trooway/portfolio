@@ -1019,7 +1019,7 @@
       color: var(--ink-white);
     }
 
-    /* ================= PAYMENT STEPS (ЮKASSA) ================= */
+    /* ================= PAYMENT STEPS (СБП ЧЕРЕЗ TELEGRAM) ================= */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1167,12 +1167,6 @@
       flex-direction: column;
     }
 
-    .modal-box--confirm {
-      max-width: 520px;
-      background-color: var(--bg-white);
-      border-top: 3px solid var(--accent-teal);
-    }
-
     .modal-header {
       display: flex;
       align-items: center;
@@ -1221,63 +1215,6 @@
       color: var(--ink-dark);
       font-size: 14px;
       margin-top: 6px;
-    }
-
-    .confirm-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent-teal);
-    }
-
-    .confirm-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent-teal);
-      flex-shrink: 0;
-    }
-
-    .confirm-text {
-      font-size: 14px;
-      line-height: 21px;
-      color: var(--ink-dark);
-    }
-
-    .confirm-actions {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .confirm-btn-access {
-      background-color: var(--accent-teal);
-      color: var(--ink-white);
-    }
-
-    .confirm-btn-access:hover {
-      background-color: var(--bg-black);
-      color: var(--ink-white);
-    }
-
-    .confirm-close-link {
-      align-self: center;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-graphite);
-      transition: color 150ms ease;
-    }
-
-    .confirm-close-link:hover {
-      color: var(--ink-dark);
     }
 
     /* ================= MOTION / REVEALS ================= */
@@ -1756,7 +1693,7 @@
             </ul>
           </div>
 
-          <a href="https://yookassa.ru/my/i/ayGljvY0FFjl/l" target="_blank" rel="noopener noreferrer" class="btn-black" data-pay-link>
+          <a href="https://t.me/trooway?text=Привет!%20Хочу%20в%20клуб%20НЕЙРОТРУ%20на%201%20месяц" target="_blank" rel="noopener noreferrer" class="btn-black">
             <span>Оплатить 3&nbsp;490&nbsp;₽</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -1801,7 +1738,7 @@
             </ul>
           </div>
 
-          <a href="https://yookassa.ru/my/i/ayGmMBhVJ4kA/l" target="_blank" rel="noopener noreferrer" class="btn-black" data-pay-link>
+          <a href="https://t.me/trooway?text=Привет!%20Хочу%20в%20клуб%20НЕЙРОТРУ%20на%203%20месяца" target="_blank" rel="noopener noreferrer" class="btn-black">
             <span>Оплатить 9&nbsp;490&nbsp;₽</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -1849,7 +1786,7 @@
             </ul>
           </div>
 
-          <a href="https://yookassa.ru/my/i/ayGmVPs89Ifx/l" target="_blank" rel="noopener noreferrer" class="btn-black" data-pay-link>
+          <a href="https://t.me/trooway?text=Привет!%20Хочу%20в%20клуб%20НЕЙРОТРУ%20на%206%20месяцев" target="_blank" rel="noopener noreferrer" class="btn-black">
             <span>Оплатить 16&nbsp;990&nbsp;₽</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -1875,303 +1812,4 @@
 
           <ul class="workshop-list">
             <li><span class="workshop-dot">▪</span><span>Разбор визуала глазами дизайнера</span></li>
-            <li><span class="workshop-dot">▪</span><span>Сборка AI-ролика с&nbsp;нуля в&nbsp;эфире</span></li>
-            <li><span class="workshop-dot">▪</span><span>Запись встречи и&nbsp;база промптов</span></li>
-            <li><span class="workshop-dot">▪</span><span>Неделя поддержки + 1&nbsp;мес клуба</span></li>
-          </ul>
-        </div>
-
-        <div class="workshop-cta-col">
-          <div>
-            <div class="workshop-price-row">
-              <span class="workshop-price-current">10&nbsp;490&nbsp;₽</span>
-              <span class="workshop-price-old">15&nbsp;490&nbsp;₽</span>
-            </div>
-            <p class="workshop-note">Включает 1&nbsp;месяц доступа в&nbsp;клуб «НЕЙРОТРУ» и&nbsp;неделю личной поддержки.</p>
-          </div>
-
-          <a href="https://yookassa.ru/my/i/ayGmboTacMM7/l" target="_blank" rel="noopener noreferrer" class="btn-black btn-teal" data-pay-link>
-            <span>Оплатить / Записаться</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="4" y1="12" x2="20" y2="12"></line>
-              <polyline points="14 6 20 12 14 18"></polyline>
-            </svg>
-          </a>
-
-          <a href="https://t.me/trooway" target="_blank" rel="noopener noreferrer" class="workshop-tg-link">
-            Задать вопрос в&nbsp;Telegram @trooway ↗
-          </a>
-        </div>
-      </article>
-    </section>
-
-    <!-- 05. КАК ПРОХОДИТ ОПЛАТА И ДОСТУП (ЮKASSA) -->
-    <section id="payment-info" aria-labelledby="heading-payment">
-      <div class="section-label" data-scroll-reveal>
-        <span class="section-audience">05 / Безопасная оплата</span>
-        <h2 class="section-title-big" id="heading-payment">КАК ПРОХОДИТ ОПЛАТА</h2>
-      </div>
-
-      <div class="steps-grid">
-        <article class="step-card reveal-fade" data-scroll-reveal data-stagger="0">
-          <span class="step-num">01</span>
-          <p class="step-text">Выбираете тариф и&nbsp;оплачиваете онлайн картой РФ или&nbsp;через&nbsp;СБП.</p>
-        </article>
-
-        <article class="step-card reveal-fade" data-scroll-reveal data-stagger="90">
-          <span class="step-num">02</span>
-          <p class="step-text">Сразу после оплаты открывается страница с&nbsp;формой и&nbsp;ссылкой на&nbsp;вход в&nbsp;закрытый клуб и&nbsp;Базу знаний.</p>
-        </article>
-
-        <article class="step-card reveal-fade" data-scroll-reveal data-stagger="180">
-          <span class="step-num">03</span>
-          <p class="step-text">Официальный чек автоматически приходит на&nbsp;указанную почту.</p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <!-- ФУТЕР С ОБЯЗАТЕЛЬНЫМИ РЕКВИЗИТАМИ ДЛЯ ЮKASSA -->
-  <footer class="site-footer" id="requisites">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand">Дарья / troowayy</div>
-          <p class="footer-requisites">
-            Самозанятая (плательщик НПД): Тростина Дарья Владимировна &bull; ИНН:&nbsp;525629629960
-          </p>
-          <p class="footer-contacts">
-            Email: <a href="mailto:daryatroway@gmail.com">daryatroway@gmail.com</a> &bull;
-            Telegram: <a href="https://t.me/trooway" target="_blank" rel="noopener noreferrer">@trooway</a>
-          </p>
-        </div>
-
-        <div class="footer-docs">
-          <a href="#oferta" class="footer-doc-link" data-open-modal="oferta">
-            <span>Публичная оферта</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a href="#privacy" class="footer-doc-link" data-open-modal="privacy">
-            <span>Политика конфиденциальности</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Дарья / troowayy. Все права защищены.</span>
-        <span>Безопасная онлайн-оплата через ЮKassa (банковские карты РФ, СБП)</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ ПОСЛЕ ОПЛАТЫ -->
-  <div class="modal" id="payment-confirm-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="payment-confirm-title">
-    <div class="modal-backdrop" data-close-payment-modal></div>
-    <div class="modal-box modal-box--confirm">
-      <div class="modal-header">
-        <h3 class="modal-title" id="payment-confirm-title">Оплата открылась в&nbsp;новой вкладке</h3>
-        <button type="button" class="modal-close" data-close-payment-modal aria-label="Закрыть">✕</button>
-      </div>
-      <div class="modal-body">
-        <span class="confirm-status">
-          <span class="confirm-dot" aria-hidden="true"></span>
-          <span>Ожидаем завершение оплаты в&nbsp;ЮKassa</span>
-        </span>
-        <p class="confirm-text">
-          Завершите оплату в&nbsp;ЮKassa, затем вернитесь сюда и&nbsp;нажмите кнопку ниже, чтобы заполнить анкету участника и&nbsp;получить доступ в&nbsp;закрытый клуб.
-        </p>
-        <div class="confirm-actions">
-          <a href="welcome-nt94x.html" class="btn-black confirm-btn-access">
-            <span>Я&nbsp;оплатил(а) — получить доступ</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="4" y1="12" x2="20" y2="12"></line>
-              <polyline points="14 6 20 12 14 18"></polyline>
-            </svg>
-          </a>
-          <button type="button" class="confirm-close-link" data-close-payment-modal>Закрыть</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ОФЕРТЫ И ПОЛИТИКИ -->
-  <div class="modal" id="legal-modal" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 class="modal-title" id="legal-modal-title">Документ</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">✕</button>
-      </div>
-      <div class="modal-body" id="legal-modal-body"></div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      // ================= ПЛАШКА ПОДТВЕРЖДЕНИЯ ПОСЛЕ КЛИКА НА ОПЛАТУ =================
-      var paymentModal = document.getElementById('payment-confirm-modal');
-
-      function openPaymentModal() {
-        if (!paymentModal) return;
-        paymentModal.classList.add('is-open');
-        paymentModal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('modal-open');
-      }
-
-      function closePaymentModal() {
-        if (!paymentModal) return;
-        paymentModal.classList.remove('is-open');
-        paymentModal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('modal-open');
-      }
-
-      document.querySelectorAll('[data-pay-link]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          openPaymentModal();
-        });
-      });
-
-      document.querySelectorAll('[data-close-payment-modal]').forEach(function (el) {
-        el.addEventListener('click', closePaymentModal);
-      });
-
-      // ================= ПОЛОСКА ПРОГРЕССА И УМНАЯ НАВИГАЦИЯ =================
-      var progressBar = document.getElementById('scroll-progress');
-      var stickyNav = document.getElementById('sticky-nav');
-      var navLinks = document.querySelectorAll('.sticky-link');
-      var sectionIds = ['about', 'roadmap', 'tariffs', 'workshop'];
-      var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
-
-      function onScroll() {
-        var scrollTop = window.scrollY || document.documentElement.scrollTop;
-        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        if (progressBar && docHeight > 0) {
-          progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
-        }
-
-        if (stickyNav) {
-          if (scrollTop > 380) {
-            stickyNav.classList.add('is-visible');
-          } else {
-            stickyNav.classList.remove('is-visible');
-          }
-        }
-
-        var currentId = '';
-        var checkPos = scrollTop + 140;
-        sections.forEach(function (sec) {
-          if (sec.offsetTop <= checkPos) currentId = sec.id;
-        });
-
-        navLinks.forEach(function (link) {
-          if (link.getAttribute('data-nav') === currentId) {
-            link.classList.add('is-active');
-          } else {
-            link.classList.remove('is-active');
-          }
-        });
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      // ================= ОФЕРТА И ПОЛИТИКА =================
-      var LEGAL_DOCS = {
-        oferta: {
-          title: 'Публичная оферта',
-          html:
-            '<p>Настоящий документ является официальным предложением (публичной офертой) плательщика налога на&nbsp;профессиональный доход (самозанятой) <strong>Тростиной Дарьи Владимировны</strong> (ИНН 525629629960), далее — «Исполнитель», заключить договор на&nbsp;оказание информационно-консультационных услуг.</p>' +
-            '<h4>1. Предмет договора</h4>' +
-            '<p>Исполнитель предоставляет Заказчику доступ к&nbsp;материалам, урокам, интерактивной Базе знаний и&nbsp;закрытому чату AI-клуба «НЕЙРОТРУ» на&nbsp;оплаченный период (1, 3&nbsp;или&nbsp;6&nbsp;месяцев) либо проводит индивидуальный онлайн-воркшоп 1&nbsp;на&nbsp;1.</p>' +
-            '<h4>2. Порядок оплаты и&nbsp;предоставления доступа</h4>' +
-            '<p>Оплата производится онлайн банковской картой РФ или&nbsp;через&nbsp;СБП в&nbsp;размере 100% предоплаты. Доступ к&nbsp;клубу предоставляется сразу после подтверждения оплаты. Официальный чек направляется на&nbsp;электронную почту Заказчика.</p>' +
-            '<h4>3. Условия возврата</h4>' +
-            '<p>Запрос на&nbsp;возврат денежных средств направляется на&nbsp;электронную почту <a href="mailto:daryatroway@gmail.com">daryatroway@gmail.com</a>. Возврат осуществляется в&nbsp;соответствии с&nbsp;законодательством РФ за&nbsp;вычетом фактически оказанных услуг.</p>' +
-            '<h4>4. Реквизиты Исполнителя</h4>' +
-            '<p>Тростина Дарья Владимировна (самозанятая, плательщик НПД)<br>ИНН: 525629629960<br>Email: daryatroway@gmail.com<br>Telegram: @trooway</p>'
-        },
-        privacy: {
-          title: 'Политика конфиденциальности',
-          html:
-            '<p>Настоящая Политика обработки персональных данных составлена в&nbsp;соответствии с&nbsp;требованиями Федерального закона от&nbsp;27.07.2006 №&nbsp;152-ФЗ «О&nbsp;персональных данных» и&nbsp;действует в&nbsp;отношении всех данных, которые самозанятая <strong>Тростина Дарья Владимировна</strong> (ИНН 525629629960) может получить о&nbsp;пользователе.</p>' +
-            '<h4>1. Какие данные собираются</h4>' +
-            '<p>Имя, адрес электронной почты (для направления чека и&nbsp;доступа), никнейм в&nbsp;Telegram (для добавления в&nbsp;закрытый клуб и&nbsp;связи по&nbsp;воркшопу). Платёжные реквизиты банковских карт обрабатываются непосредственно платёжным сервисом ЮKassa и&nbsp;не&nbsp;хранятся на&nbsp;сайте.</p>' +
-            '<h4>2. Цели обработки</h4>' +
-            '<p>Предоставление доступа к&nbsp;оплаченным материалам клуба и&nbsp;проведение воркшопа, отправка кассового чека, обратная связь по&nbsp;вопросам обучения.</p>' +
-            '<h4>3. Контакты оператора</h4>' +
-            '<p>По&nbsp;всем вопросам, связанным с&nbsp;обработкой или&nbsp;удалением персональных данных, обращайтесь на&nbsp;почту <a href="mailto:daryatroway@gmail.com">daryatroway@gmail.com</a> или&nbsp;в&nbsp;Telegram @trooway.</p>'
-        }
-      };
-
-      var modal = document.getElementById('legal-modal');
-      var modalTitle = document.getElementById('legal-modal-title');
-      var modalBody = document.getElementById('legal-modal-body');
-
-      function openLegalModal(key) {
-        if (!LEGAL_DOCS[key]) return;
-        modalTitle.textContent = LEGAL_DOCS[key].title;
-        modalBody.innerHTML = LEGAL_DOCS[key].html;
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('modal-open');
-      }
-
-      function closeLegalModal() {
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('modal-open');
-      }
-
-      document.querySelectorAll('[data-open-modal]').forEach(function (link) {
-        link.addEventListener('click', function (e) {
-          e.preventDefault();
-          openLegalModal(link.getAttribute('data-open-modal'));
-        });
-      });
-
-      document.querySelectorAll('[data-close-modal]').forEach(function (el) {
-        el.addEventListener('click', closeLegalModal);
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          if (paymentModal && paymentModal.classList.contains('is-open')) closePaymentModal();
-          if (modal && modal.classList.contains('is-open')) closeLegalModal();
-        }
-      });
-
-      // ================= АНИМАЦИИ ПОЯВЛЕНИЯ =================
-      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReduced) return;
-
-      document.documentElement.classList.add('js-ready');
-
-      var loadEls = document.querySelectorAll('[data-load-reveal]');
-      requestAnimationFrame(function () {
-        loadEls.forEach(function (el) {
-          var delay = parseInt(el.getAttribute('data-load-reveal'), 10) || 0;
-          setTimeout(function () { el.classList.add('is-visible'); }, delay);
-        });
-      });
-
-      var scrollEls = document.querySelectorAll('[data-scroll-reveal]');
-      if ('IntersectionObserver' in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            var target = entry.target;
-            var stagger = parseInt(target.getAttribute('data-stagger'), 10) || 0;
-            setTimeout(function () { target.classList.add('is-visible'); }, stagger);
-            observer.unobserve(target);
-          });
-        }, { threshold: 0.12 });
-
-        scrollEls.forEach(function (el) { observer.observe(el); });
-      } else {
-        scrollEls.forEach(function (el) { el.classList.add('is-visible'); });
-      }
-    })();
-  </script>
-</body>
-</html>
+            <li><span class="workshop-dot">▪</span><span>Сборка AI-
